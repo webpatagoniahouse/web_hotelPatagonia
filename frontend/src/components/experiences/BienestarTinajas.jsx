@@ -1,9 +1,13 @@
 import { useState } from 'react';
 import { Navbar } from '../layout/Navbar';
 import { Footer } from '../layout/Footer';
+import { experiencesTranslations } from '../../i18n/experiencesTranslations';
 
 export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) {
-  // Estado para la galería carrusel de tinajas con la subcarpeta actualizada
+  const t =
+    experiencesTranslations[lang]?.bienestar ||
+    experiencesTranslations.ES.bienestar;
+
   const galleryImages = [
     '/images/bienestarTinajas/tinaja1.png',
     '/images/bienestarTinajas/tinaja2.png',
@@ -12,7 +16,6 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
 
   const [currentGalleryIndex, setCurrentGalleryIndex] = useState(0);
 
-  // Estados del formulario Reserva Tinajas
   const [formData, setFormData] = useState({
     nombre: '',
     apellido: '',
@@ -40,12 +43,12 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || 'No se pudo enviar la solicitud.');
+        throw new Error(data.error || t.errorFallback);
       }
 
       setStatus({
         type: 'success',
-        message: '¡Solicitud enviada! Te contactaremos pronto para confirmar tu reserva.',
+        message: t.successMsg,
       });
       setFormData({
         nombre: '',
@@ -99,35 +102,32 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
 
   return (
     <div className="min-h-screen bg-[#F9F8F5] text-[#28211A] overflow-x-hidden">
-      {/* 1. Navbar */}
       <Navbar lang={lang} setLang={setLang} darkText={true} navigate={navigate} />
 
       <main className="pt-28 md:pt-36">
-        {/* 2. BREADCRUMB */}
         <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pt-4 pb-2">
           <p className="font-sans text-xs md:text-sm text-[#8C8377] font-medium tracking-wide flex items-center gap-1.5">
             <button
               onClick={goHome}
               className="hover:text-[#2C3E35] hover:underline cursor-pointer transition-colors"
             >
-              Home
+              {t.breadcrumbHome}
             </button>
             <span>/</span>
-            <span className="text-[#C88E4B]">Bienestar y tinajas</span>
+            <span className="text-[#C88E4B]">{t.breadcrumbCurrent}</span>
           </p>
         </section>
 
-        {/* 3. SECCIÓN ENCABEZADO Y TINAJA PRINCIPAL (NUESTROS RITUALES) */}
         <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-6 md:py-8">
           <div className="text-left mb-6">
             <span className="font-sans text-xs uppercase tracking-widest text-[#8C8377] font-medium block mb-2">
-              NUESTROS RITUALES
+              {t.eyebrow}
             </span>
             <h1 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-4">
-              Elige tu momento de desconexión
+              {t.title}
             </h1>
             <p className="font-sans text-[#28211A]/80 text-sm sm:text-base font-light max-w-3xl leading-relaxed">
-              Una experiencia diseñada para disfrutar del contraste entre el calor del agua al aire libre, los sonidos de la naturaleza patagónica y la serenidad del entorno. Selecciona el ritual que mejor se adapta al ritmo de tu viaje.
+              {t.subtitle}
             </p>
           </div>
 
@@ -141,66 +141,60 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
                   handleImgError(e);
                 }
               }}
-              alt="Ritual de Tinajas en la Patagonia"
+              alt={t.mainImgAlt}
               className="w-full h-full object-cover object-[center_70%]"
             />
           </div>
         </section>
 
-        {/* 4. SECCIÓN PROGRAMAS */}
         <section className="max-w-[1020px] mx-auto px-6 md:px-12 py-8 md:py-12">
           <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 justify-items-center">
-            {/* Programa 1: Estadía y Tinajas */}
-            <div 
+            <div
               onClick={scrollToReservas}
               className="group cursor-pointer flex flex-col items-center w-full max-w-[420px] transition-transform duration-300 hover:-translate-y-1"
             >
               <img
                 src="/images/programa1tinaja.png"
                 onError={handleImgError}
-                alt="Programa 1 - Estadía y Tinajas"
+                alt={t.prog1Alt}
                 className="w-full h-auto object-contain shadow-sm border border-[#2C3E35]/10 group-hover:shadow-md transition-shadow"
               />
             </div>
 
-            {/* Programa 2: Tinajas y Gastronomía */}
-            <div 
+            <div
               onClick={scrollToReservas}
               className="group cursor-pointer flex flex-col items-center w-full max-w-[420px] transition-transform duration-300 hover:-translate-y-1"
             >
               <img
                 src="/images/programa2tinaja.png"
                 onError={handleImgError}
-                alt="Programa 2 - Tinajas y Gastronomía"
+                alt={t.prog2Alt}
                 className="w-full h-auto object-contain shadow-sm border border-[#2C3E35]/10 group-hover:shadow-md transition-shadow"
               />
             </div>
           </div>
         </section>
 
-        {/* 5. SECCIÓN BÒREK (AGUA Y FUEGO) */}
         <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-10 md:py-14 border-t border-[#2C3E35]/10">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
-            {/* Lado Izquierdo: Imagen Bòrek */}
             <div className="w-full h-[380px] sm:h-[460px] lg:h-[500px] overflow-hidden shadow-sm bg-[#EFECE6]">
               <img
                 src="/images/borekExp.png"
                 onError={handleImgError}
-                alt="Bòrek - Bienestar y Gastronomía"
+                alt={t.borekImgAlt}
                 className="w-full h-full object-cover"
               />
             </div>
 
-            {/* Lado Derecho: Contenido explicativo */}
             <div className="flex flex-col justify-center px-2 lg:px-6">
               <span className="font-sans text-xs uppercase tracking-widest text-[#8C8377] font-medium block mb-3">
-                BIENESTAR + GASTRONOMÍA
+                {t.borekEyebrow}
               </span>
               <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-5">
-                El encuentro entre el agua y el fuego
+                {t.borekTitle}
               </h2>
               <p className="font-sans text-[#28211A]/80 text-sm sm:text-base leading-relaxed font-light mb-8">
-                Una pausa concebida para restaurar el cuerpo y despertar los sentidos. Combinamos el ritual de nuestras tinajas al aire libre inmersas en el bosque nativo con la cocina de origen y fuego de Bòrek. Una experiencia que transforma el descanso en un viaje gastronómico y territorial, ya sea durante una tarde de desconexión o como parte de tu estancia en el lodge.
+                {t.borekText}
               </p>
               <div>
                 <button
@@ -210,24 +204,23 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
                   }}
                   className="bg-[#2C3E35] text-white font-sans text-xs sm:text-sm tracking-wider uppercase px-6 py-3.5 hover:bg-[#1f2d26] transition-colors cursor-pointer"
                 >
-                  Descubrir Propuesta Gastronómica
+                  {t.borekCta}
                 </button>
               </div>
             </div>
           </div>
         </section>
 
-        {/* 6. SECCIÓN GALERÍA (Con mayor formato vertical) */}
         <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-10 md:py-14 border-t border-[#2C3E35]/10">
           <div className="flex justify-between items-end mb-6">
             <h2 className="font-serif text-[#C88E4B] text-2xl sm:text-3xl font-normal">
-              Ver Galería
+              {t.galleryTitle}
             </h2>
-            
+
             <div className="flex items-center gap-3">
               <button
                 onClick={prevGallery}
-                aria-label="Imagen anterior"
+                aria-label={t.prevImg}
                 className="p-3 bg-[#2C3E35] text-white hover:bg-[#1f2d26] transition-colors rounded-full cursor-pointer"
               >
                 <svg className="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="2">
@@ -237,7 +230,7 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
 
               <button
                 onClick={nextGallery}
-                aria-label="Siguiente imagen"
+                aria-label={t.nextImg}
                 className="p-3 bg-[#2C3E35] text-white hover:bg-[#1f2d26] transition-colors rounded-full cursor-pointer"
               >
                 <svg className="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="2">
@@ -248,13 +241,12 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
           </div>
 
           <div className="relative w-full overflow-hidden">
-            {/* Se amplió la altura de h-[360px]... a h-[460px] sm:h-[560px] lg:h-[620px] */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 transition-all duration-500 ease-in-out">
               <div className="h-[460px] sm:h-[560px] lg:h-[620px] bg-[#EFECE6] overflow-hidden shadow-sm">
                 <img
                   src={galleryImages[currentGalleryIndex]}
                   onError={handleImgError}
-                  alt={`Galería Tinajas ${currentGalleryIndex + 1}`}
+                  alt={`${t.galleryAlt} ${currentGalleryIndex + 1}`}
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-102"
                 />
               </div>
@@ -263,7 +255,7 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
                 <img
                   src={galleryImages[(currentGalleryIndex + 1) % galleryImages.length]}
                   onError={handleImgError}
-                  alt={`Galería Tinajas ${(currentGalleryIndex + 2) % galleryImages.length}`}
+                  alt={`${t.galleryAlt} ${(currentGalleryIndex + 2) % galleryImages.length}`}
                   className="w-full h-full object-cover transition-transform duration-500 hover:scale-102"
                 />
               </div>
@@ -271,17 +263,15 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
           </div>
         </section>
 
-        {/* 7. SECCIÓN RESERVA TINAJAS */}
         <section id="reservas-tinajas" className="bg-[#F4F1EA] py-16 md:py-20 text-[#28211A]">
           <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-              
               <div className="flex flex-col justify-center">
                 <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-4">
-                  Reserva Tinajas
+                  {t.formTitle}
                 </h2>
                 <p className="font-sans text-[#28211A]/80 text-sm sm:text-base lg:text-lg leading-relaxed max-w-md font-light">
-                  Conéctate con la esencia de la Patagonia en un ambiente cálido y natural.
+                  {t.formSubtitle}
                 </p>
               </div>
 
@@ -290,7 +280,7 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        Nombre*
+                        {t.name}
                       </label>
                       <input
                         type="text"
@@ -303,7 +293,7 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
 
                     <div>
                       <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        Apellido*
+                        {t.lastName}
                       </label>
                       <input
                         type="text"
@@ -318,7 +308,7 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        Email*
+                        {t.email}
                       </label>
                       <input
                         type="email"
@@ -331,7 +321,7 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
 
                     <div>
                       <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        Número de Teléfono*
+                        {t.phone}
                       </label>
                       <input
                         type="tel"
@@ -346,23 +336,23 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        ¿En qué medio te contactamos?
+                        {t.contactMethod}
                       </label>
                       <select
                         value={formData.medioContacto}
                         onChange={(e) => setFormData({ ...formData, medioContacto: e.target.value })}
                         className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
                       >
-                        <option value="">Selecciona...</option>
+                        <option value="">{t.selectPlaceholder}</option>
                         <option value="WhatsApp">WhatsApp</option>
                         <option value="Email">Email</option>
-                        <option value="Llamada">Llamada telefónica</option>
+                        <option value="Llamada">{t.contactCall}</option>
                       </select>
                     </div>
 
                     <div>
                       <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        Cantidad de personas
+                        {t.people}
                       </label>
                       <input
                         type="number"
@@ -379,7 +369,7 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        ¿Qué día deseas reservar?*
+                        {t.date}
                       </label>
                       <input
                         type="date"
@@ -392,14 +382,14 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
 
                     <div>
                       <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        Horario
+                        {t.schedule}
                       </label>
                       <select
                         value={formData.horario}
                         onChange={(e) => setFormData({ ...formData, horario: e.target.value })}
                         className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
                       >
-                        <option value="">Selecciona horario...</option>
+                        <option value="">{t.schedulePlaceholder}</option>
                         <option value="12:00 - 15:00">12:00 - 15:00 hrs</option>
                         <option value="15:30 - 18:30">15:30 - 18:30 hrs</option>
                         <option value="19:00 - 22:00">19:00 - 22:00 hrs</option>
@@ -424,18 +414,16 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
                     disabled={sending}
                     className="w-full bg-[#2C3E35] text-white font-sans text-sm font-medium py-3 hover:bg-[#1f2d26] transition-colors mt-3 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    {sending ? 'Enviando...' : 'Enviar'}
+                    {sending ? t.sending : t.submit}
                   </button>
                 </form>
               </div>
-
             </div>
           </div>
         </section>
       </main>
 
-      {/* 8. Footer */}
-      <Footer />
+      <Footer lang={lang} />
     </div>
   );
 }
