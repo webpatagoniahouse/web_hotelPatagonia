@@ -9,10 +9,16 @@ import { BienestarTinajas } from './components/experiences/BienestarTinajas';
 import { PescaMosca } from './components/experiences/PescaMosca';
 import { SalvajeCorazon } from './components/experiences/SalvajeCorazon';
 import { Borek } from './components/gastronomia/Borek';
-import { ElLodge } from './components/lodge/ElLodge'; 
+import { ElLodge } from './components/lodge/ElLodge';
 
 export function App() {
   const [currentPath, setCurrentPath] = useState(window.location.pathname);
+  const [lang, setLang] = useState(() => localStorage.getItem('ph_lang') || 'ES');
+
+  useEffect(() => {
+    localStorage.setItem('ph_lang', lang);
+    document.documentElement.lang = lang.toLowerCase();
+  }, [lang]);
 
   useEffect(() => {
     const handlePopState = () => setCurrentPath(window.location.pathname);
@@ -26,47 +32,22 @@ export function App() {
     window.scrollTo(0, 0);
   };
 
-  if (currentPath === '/habitaciones') {
-    return <RoomsSubhome navigate={navigate} />;
-  }
+  const sharedProps = { lang, setLang, navigate };
 
-  if (currentPath === '/habitaciones/standard') {
-    return <Standard navigate={navigate} />;
-  }
-
-  if (currentPath === '/habitaciones/superior') {
-    return <Superior navigate={navigate} />;
-  }
-
-  if (currentPath === '/habitaciones/junior-suite') {
-    return <JuniorSuite navigate={navigate} />;
-  }
-
-  if (currentPath === '/habitaciones/apartment') {
-    return <Apartment navigate={navigate} />;
-  }
-
-  if (currentPath === '/experiencias/bienestar') {
-    return <BienestarTinajas navigate={navigate} />;
-  }
-
+  if (currentPath === '/habitaciones') return <RoomsSubhome {...sharedProps} />;
+  if (currentPath === '/habitaciones/standard') return <Standard {...sharedProps} />;
+  if (currentPath === '/habitaciones/superior') return <Superior {...sharedProps} />;
+  if (currentPath === '/habitaciones/junior-suite') return <JuniorSuite {...sharedProps} />;
+  if (currentPath === '/habitaciones/apartment') return <Apartment {...sharedProps} />;
+  if (currentPath === '/experiencias/bienestar') return <BienestarTinajas {...sharedProps} />;
   if (currentPath === '/experiencias/pesca-mosca' || currentPath === '/pesca-mosca') {
-    return <PescaMosca navigate={navigate} />;
+    return <PescaMosca {...sharedProps} />;
   }
+  if (currentPath === '/gastronomia') return <Borek {...sharedProps} />;
+  if (currentPath === '/experiencias/salvaje-corazon') return <SalvajeCorazon {...sharedProps} />;
+  if (currentPath === '/lodge') return <ElLodge {...sharedProps} />;
 
-  if (currentPath === '/gastronomia') {
-    return <Borek navigate={navigate} />;
-  }
-
-  if (currentPath === '/experiencias/salvaje-corazon') {
-    return <SalvajeCorazon navigate={navigate} />;
-  }
-
-  if (currentPath === '/lodge') {
-    return <ElLodge navigate={navigate} />;
-  }
-
-  return <Home navigate={navigate} />;
+  return <Home {...sharedProps} />;
 }
 
 export default App;

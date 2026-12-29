@@ -1,46 +1,17 @@
 import { useState, useEffect } from 'react';
+import { translations } from '../../i18n/translations';
 
-const roomSlides = [
-  {
-    id: 'standard',
-    title: 'Standard',
-    description: 'Intimidad y confort rodeados por la frondosidad del bosque nativo.',
-    path: '/habitaciones/standard',
-    image: '/images/habitacionStandard.png',
-  },
-  {
-    id: 'superior',
-    title: 'Superior',
-    description: 'Espacios amplios con detalles de madera noble y vistas despejadas a las cumbres de Aysén.',
-    path: '/habitaciones/superior',
-    image: '/images/habitacionSuperior.png',
-  },
-  {
-    id: 'junior-suite',
-    title: 'Junior Suite',
-    description: 'Amplitud de diseño, chimenea privada a leña y ventanales panorámicos al valle de Coyhaique.',
-    path: '/habitaciones/junior-suite',
-    image: '/images/habitacionJuniorSuite.png',
-  },
-  {
-    id: 'apartment',
-    title: 'Apartment',
-    description: 'Residencia privada de 130 m² con 3 dormitorios independientes, cocina equipada y chimenea.',
-    path: '/habitaciones/apartment',
-    image: '/images/habitacionApartment.png',
-  },
-];
-
-export function RoomsPreview({ navigate }) {
+export function RoomsPreview({ lang = 'ES', navigate }) {
+  const t = translations[lang]?.home?.roomsPreview || translations.ES.home.roomsPreview;
+  const roomSlides = t.slides;
   const [currentIndex, setCurrentIndex] = useState(0);
 
-  // Movimiento automático de diapositivas
   useEffect(() => {
     const timer = setInterval(() => {
       setCurrentIndex((prev) => (prev + 1) % roomSlides.length);
     }, 3000);
     return () => clearInterval(timer);
-  }, []);
+  }, [roomSlides.length]);
 
   const prevSlide = () => {
     setCurrentIndex((prev) => (prev === 0 ? roomSlides.length - 1 : prev - 1));
@@ -69,17 +40,16 @@ export function RoomsPreview({ navigate }) {
     <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-24">
       <div className="mb-8">
         <span className="font-sans text-xs uppercase tracking-widest text-[#8C8377] font-medium block mb-2">
-          HABITACIONES
+          {t.eyebrow}
         </span>
         <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-4">
-          Cuatro formas de imaginar tu estancia
+          {t.title}
         </h2>
         <p className="font-sans text-[#28211A]/80 text-sm sm:text-base font-light max-w-3xl leading-relaxed">
-          Refugios de diseño contemporáneo concebidos para el descanso profundo. Cada espacio es una extensión cálida y silenciosa de la Patagonia, donde las texturas nobles y el paisaje de Aysén se integran para crear una experiencia de desconexión absoluta.
+          {t.subtitle}
         </p>
       </div>
 
-      {/* CARRUSEL DE HABITACIONES */}
       <div className="relative w-full h-[420px] sm:h-[520px] lg:h-[600px] overflow-hidden bg-[#EFECE6] shadow-sm group">
         <img
           src={currentSlide.image}
@@ -88,7 +58,6 @@ export function RoomsPreview({ navigate }) {
           className="w-full h-full object-cover transition-transform duration-700 ease-in-out"
         />
 
-        {/* Overlay con Título y Botón */}
         <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 sm:p-12 flex flex-col justify-end text-white">
           <h3 className="font-serif text-3xl sm:text-4xl lg:text-5xl mb-2">
             {currentSlide.title}
@@ -101,15 +70,14 @@ export function RoomsPreview({ navigate }) {
               onClick={() => handleNavigate(currentSlide.path)}
               className="font-sans text-xs uppercase tracking-wider underline underline-offset-4 hover:text-[#C88E4B] transition-colors cursor-pointer"
             >
-              Ver habitaciones
+              {t.cta}
             </button>
           </div>
         </div>
 
-        {/* Flechas de Navegación */}
         <button
           onClick={prevSlide}
-          aria-label="Anterior"
+          aria-label={t.prev}
           className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white p-3 rounded-full backdrop-blur-sm transition-all cursor-pointer z-10"
         >
           <svg className="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="2">
@@ -119,7 +87,7 @@ export function RoomsPreview({ navigate }) {
 
         <button
           onClick={nextSlide}
-          aria-label="Siguiente"
+          aria-label={t.next}
           className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/40 hover:bg-black/70 text-white p-3 rounded-full backdrop-blur-sm transition-all cursor-pointer z-10"
         >
           <svg className="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="2">
@@ -127,7 +95,6 @@ export function RoomsPreview({ navigate }) {
           </svg>
         </button>
 
-        {/* Indicadores de Puntos */}
         <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2 z-10">
           {roomSlides.map((_, idx) => (
             <button

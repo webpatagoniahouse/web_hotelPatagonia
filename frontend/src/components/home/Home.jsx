@@ -7,18 +7,18 @@ import { CtaBanner } from './CtaBanner';
 import { Experiences } from './Experiences';
 import { Footer } from '../layout/Footer';
 
-export function Home({ navigate }) {
+export function Home({ lang = 'ES', setLang, navigate }) {
   return (
     <div className="min-h-screen bg-[#F9F8F5] text-[#28211A]">
-      <Navbar lang="ES" setLang={() => {}} navigate={navigate} />
+      <Navbar lang={lang} setLang={setLang} navigate={navigate} />
 
-      <Hero />
-      <Welcome />
-      <Ecosystem navigate={navigate} />
-      <RoomsPreview navigate={navigate} />
-      <CtaBanner />
-      <Experiences navigate={navigate} />
-      <Footer />
+      <Hero lang={lang} />
+      <Welcome lang={lang} />
+      <Ecosystem lang={lang} navigate={navigate} />
+      <RoomsPreview lang={lang} navigate={navigate} />
+      <CtaBanner lang={lang} />
+      <Experiences lang={lang} navigate={navigate} />
+      <Footer lang={lang} />
     </div>
   );
 }
