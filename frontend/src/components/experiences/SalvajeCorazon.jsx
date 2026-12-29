@@ -17,7 +17,8 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
     telefono: '',
     destino: '',
     personas: '',
-    fechas: '',
+    fechaInicio: '',
+    fechaFin: '',
     notas: '',
   });
   const [sending, setSending] = useState(false);
@@ -28,11 +29,27 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
     setSending(true);
     setStatus(null);
 
+    const formatFecha = (iso) => (iso ? iso.split('-').reverse().join('/') : '');
+    const fechasRango =
+      formData.fechaInicio && formData.fechaFin
+        ? `${formatFecha(formData.fechaInicio)} al ${formatFecha(formData.fechaFin)}`
+        : formatFecha(formData.fechaInicio);
+
     try {
       const res = await fetch('/api/enviar-reserva', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ tipo: 'salvaje_corazon', ...formData }),
+        body: JSON.stringify({
+          tipo: 'salvaje_corazon',
+          nombre: formData.nombre,
+          apellido: formData.apellido,
+          email: formData.email,
+          telefono: formData.telefono,
+          destino: formData.destino,
+          personas: formData.personas,
+          fechas: fechasRango,
+          notas: formData.notas,
+        }),
       });
       const data = await res.json();
 
@@ -51,7 +68,8 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
         telefono: '',
         destino: '',
         personas: '',
-        fechas: '',
+        fechaInicio: '',
+        fechaFin: '',
         notas: '',
       });
     } catch (err) {
@@ -670,14 +688,34 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
                         <label className="block font-sans text-xs font-semibold text-[#8C8377] uppercase tracking-wider mb-1">
                           Fechas tentativas*
                         </label>
-                        <input
-                          type="text"
-                          placeholder="dd/mm/aaaa"
-                          required
-                          value={formData.fechas}
-                          onChange={(e) => setFormData({ ...formData, fechas: e.target.value })}
-                          className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
-                        />
+                        <div className="grid grid-cols-2 gap-2">
+                          <input
+                            type="date"
+                            required
+                            aria-label="Fecha de inicio"
+                            value={formData.fechaInicio}
+                            onChange={(e) =>
+                              setFormData({
+                                ...formData,
+                                fechaInicio: e.target.value,
+                                fechaFin:
+                                  formData.fechaFin && formData.fechaFin < e.target.value
+                                    ? ''
+                                    : formData.fechaFin,
+                              })
+                            }
+                            className="w-full bg-white border border-[#2C3E35]/15 px-2.5 py-2.5 font-sans text-xs sm:text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
+                          />
+                          <input
+                            type="date"
+                            required
+                            aria-label="Fecha de término"
+                            min={formData.fechaInicio || undefined}
+                            value={formData.fechaFin}
+                            onChange={(e) => setFormData({ ...formData, fechaFin: e.target.value })}
+                            className="w-full bg-white border border-[#2C3E35]/15 px-2.5 py-2.5 font-sans text-xs sm:text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
+                          />
+                        </div>
                       </div>
 
                       <div>
