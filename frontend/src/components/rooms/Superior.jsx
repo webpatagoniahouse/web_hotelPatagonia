@@ -2,15 +2,12 @@ import { useState, useEffect } from 'react';
 import { Navbar } from '../layout/Navbar';
 import { Footer } from '../layout/Footer';
 import { openBooking } from '../config/booking';
+import { lodgeAndRoomsTranslations } from '../../i18n/lodgeAndRoomsTranslations';
 
-// Primer grupo de habitaciones Superior (2 personas)
-const superiorRoomsGroup1 = [
+const baseSuperiorGroup1 = [
   {
     id: 'cerro-castillo',
     name: 'Cerro Castillo',
-    specs: '32 m²  |  Super King  |  2 personas',
-    description:
-      'Bautizada en honor a una de las cumbres más imponentes de Aysén, Cerro Castillo ofrece 32 m² de amplitud y serenidad. Un refugio de atmósfera cálida, envuelto en detalles de madera noble y texturas orgánicas que invitan a la contemplación. El santuario perfecto para pausar el ritmo y disfrutar de un descanso profundo tras un día de expedición en la Patagonia.',
     images: [
       '/images/cerroCastillo/cerrocastillo1.png',
       '/images/cerroCastillo/cerrocastillo2.png',
@@ -20,9 +17,6 @@ const superiorRoomsGroup1 = [
   {
     id: 'nire',
     name: 'Ñire',
-    specs: '20 m²  |  Super King  |  2 personas',
-    description:
-      'Bautizada con el nombre de uno de los árboles más resilientes de la Patagonia, Ñire es un refugio íntimo de 20 m² diseñado para brindar total independencia. Su arquitectura cálida en maderas nativas integra sutilmente una cocina privada, creando el espacio perfecto para quienes buscan autonomía, privacidad y un descanso sereno tras explorar los paisajes de Aysén.',
     images: [
       '/images/Ñire/ñire1.png',
       '/images/Ñire/ñire2.png',
@@ -36,9 +30,6 @@ const superiorRoomsGroup1 = [
   {
     id: 'cipres',
     name: 'Ciprés',
-    specs: '25 m²  |  King Size  |  2 personas',
-    description:
-      'Ubicada en el segundo nivel del lodge, Ciprés ofrece una perspectiva elevada y serena del entorno. Un refugio íntimo de atmósfera cálida, diseñado como el santuario perfecto para recuperar energías en total confort tras un día de expedición en Aysén.',
     images: [
       '/images/Cipres/cipres1.png',
       '/images/Cipres/cipres2.png',
@@ -49,9 +40,6 @@ const superiorRoomsGroup1 = [
   {
     id: 'manio',
     name: 'Mañío',
-    specs: '25 m²  |  King Size  |  2 personas',
-    description:
-      'Ubicada en el segundo nivel del lodge, Mañío invita a contemplar el bosque nativo desde una perspectiva privilegiada. Un refugio de 25 m² donde la calidez de la madera de autor y la luz natural crean la atmósfera perfecta para el descanso sereno y la desconexión tras un día de expedición.',
     images: [
       '/images/Manio/manio1.png',
       '/images/Manio/manio2.png',
@@ -62,23 +50,13 @@ const superiorRoomsGroup1 = [
   {
     id: 'coihue',
     name: 'Coihue',
-    specs: '24 m²  |  Super King  |  2 personas',
-    description:
-      'Inspirada en la majestuosidad de uno de los árboles más emblemáticos del bosque austral, Coihue ofrece 24 m² de refugio cálido y versátil. Su diseño interior, en sintonía con las texturas de la naturaleza, crea un ambiente sereno para el descanso profundo. Gracias a su distribución, el espacio permite adaptarse para recibir a un tercer huésped, siendo una opción perfecta para compartir la inmensidad de la Patagonia.',
-    images: [
-      '/images/Coihue/coihue1.png',
-      '/images/Coihue/coihue2.png',
-    ],
+    images: ['/images/Coihue/coihue1.png', '/images/Coihue/coihue2.png'],
   },
 ];
 
-// Habitación especial Notro (3 personas)
-const notroRoom = {
+const baseNotroRoom = {
   id: 'notro',
   name: 'Notro',
-  specs: '35 m²  |  1 cama Super King, 1 cama Plaza y media  |  3 personas',
-  description:
-    'Bautizada en honor a la floración viva del bosque austral, Notro ofrece un refugio generoso de 35 m² diseñado para acoger el descanso compartido. Su distribución equilibrada integra una cama queen y una cama twin en una atmósfera de maderas cálidas y luz natural, creando el santuario perfecto para grupos pequeños o familias que buscan explorar la inmensidad de Aysén con total confort e intimidad.',
   images: [
     '/images/Notro/notro1.png',
     '/images/Notro/notro2.png',
@@ -89,11 +67,9 @@ const notroRoom = {
   ],
 };
 
-// Componente para cada Habitación con composición de 3 fotografías (2 verticales arriba + 1 horizontal abajo con avance manual)
-function RoomCard({ room, onOpenLightbox, onReserveClick }) {
+function RoomCard({ room, t, onOpenLightbox, onReserveClick }) {
   const initialBottomIndex = room.images.length > 2 ? 2 : 0;
   const [bottomImgIndex, setBottomImgIndex] = useState(initialBottomIndex);
-
   const secondImgIndex = room.images.length > 1 ? 1 : 0;
 
   const prevBottomImage = (e) => {
@@ -116,10 +92,7 @@ function RoomCard({ room, onOpenLightbox, onReserveClick }) {
 
   return (
     <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-12 md:py-16 w-full">
-      {/* FILA SUPERIOR: Texto + Botón Reservar (izquierda) y 2 Fotos Verticales (derecha) */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-        
-        {/* BLOQUE DE TEXTO JUSTIFICADO AL CENTRO + BOTÓN RESERVAR */}
         <div className="lg:col-span-5 flex flex-col items-center justify-center text-center px-2 lg:px-8">
           <h2 className="font-serif text-[#C88E4B] text-3xl sm:text-4xl lg:text-5xl font-normal mb-3">
             {room.name}
@@ -135,44 +108,39 @@ function RoomCard({ room, onOpenLightbox, onReserveClick }) {
             onClick={onReserveClick}
             className="border border-[#C88E4B] text-[#C88E4B] hover:bg-[#C88E4B] hover:text-white font-sans text-xs sm:text-sm tracking-wider px-8 py-2.5 transition-colors duration-300 cursor-pointer"
           >
-            Reservar
+            {t.reserve}
           </button>
         </div>
 
-        {/* 2 FOTOGRAFÍAS VERTICALES LADO A LADO */}
         <div className="lg:col-span-7 grid grid-cols-2 gap-4 sm:gap-6 w-full">
-          {/* Foto Vertical 1 */}
           <div
             onClick={() => onOpenLightbox(room.images, 0, room.name)}
             className="relative w-full h-[320px] sm:h-[460px] lg:h-[620px] overflow-hidden bg-[#EFECE6] shadow-sm group cursor-pointer"
           >
             <img
               src={room.images[0]}
-              alt={`${room.name} vista 1`}
+              alt={`${room.name} ${t.view1}`}
               onError={(e) => handleImgError(e, room.images[0])}
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
           </div>
 
-          {/* Foto Vertical 2 */}
           <div
             onClick={() => onOpenLightbox(room.images, secondImgIndex, room.name)}
             className="relative w-full h-[320px] sm:h-[460px] lg:h-[620px] overflow-hidden bg-[#EFECE6] shadow-sm group cursor-pointer"
           >
             <img
               src={room.images[secondImgIndex]}
-              alt={`${room.name} vista 2`}
+              alt={`${room.name} ${t.view2}`}
               onError={(e) => handleImgError(e, room.images[secondImgIndex])}
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
             />
             <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none" />
           </div>
         </div>
-
       </div>
 
-      {/* FILA INFERIOR: FOTOGRAFÍA HORIZONTAL DE ANCHO COMPLETO CON AVANCE MANUAL */}
       <div className="mt-4 sm:mt-6 w-full">
         <div
           onClick={() => onOpenLightbox(room.images, bottomImgIndex, room.name)}
@@ -180,24 +148,22 @@ function RoomCard({ room, onOpenLightbox, onReserveClick }) {
         >
           <img
             src={room.images[bottomImgIndex]}
-            alt={`${room.name} panorámica ${bottomImgIndex + 1}`}
+            alt={`${room.name} ${t.panoramic} ${bottomImgIndex + 1}`}
             onError={(e) => handleImgError(e, room.images[bottomImgIndex])}
             className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.02]"
           />
 
-          {/* Overlay sutil al pasar el cursor */}
           <div className="absolute inset-0 bg-black/10 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center pointer-events-none">
             <span className="bg-black/60 text-white font-sans text-xs px-3.5 py-1.5 rounded-full backdrop-blur-sm">
-              Ampliar imagen
+              {t.zoomImage}
             </span>
           </div>
 
-          {/* Flecha Izquierda (avance manual) */}
           {room.images.length > 1 && (
             <button
               type="button"
               onClick={prevBottomImage}
-              aria-label="Imagen anterior"
+              aria-label={t.prevImage}
               className="absolute left-4 top-1/2 -translate-y-1/2 z-10 bg-black/40 hover:bg-black/75 text-white p-2.5 sm:p-3 transition-all cursor-pointer rounded-full backdrop-blur-sm"
             >
               <svg className="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="2">
@@ -206,12 +172,11 @@ function RoomCard({ room, onOpenLightbox, onReserveClick }) {
             </button>
           )}
 
-          {/* Flecha Derecha (avance manual) */}
           {room.images.length > 1 && (
             <button
               type="button"
               onClick={nextBottomImage}
-              aria-label="Siguiente imagen"
+              aria-label={t.nextImage}
               className="absolute right-4 top-1/2 -translate-y-1/2 z-10 bg-black/40 hover:bg-black/75 text-white p-2.5 sm:p-3 transition-all cursor-pointer rounded-full backdrop-blur-sm"
             >
               <svg className="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="2">
@@ -220,7 +185,6 @@ function RoomCard({ room, onOpenLightbox, onReserveClick }) {
             </button>
           )}
 
-          {/* Indicador de número de foto */}
           {room.images.length > 1 && (
             <div className="absolute bottom-4 right-4 z-10 bg-black/50 text-white font-sans text-xs px-3 py-1 rounded backdrop-blur-sm">
               {bottomImgIndex + 1} / {room.images.length}
@@ -233,7 +197,19 @@ function RoomCard({ room, onOpenLightbox, onReserveClick }) {
 }
 
 export function Superior({ lang = 'ES', setLang = () => {}, navigate }) {
-  // Estado del Lightbox / Modal
+  const dict = lodgeAndRoomsTranslations[lang] || lodgeAndRoomsTranslations.ES;
+  const t = dict.roomsCommon;
+  const roomTexts = dict.rooms.superior;
+
+  const superiorRoomsGroup1 = baseSuperiorGroup1.map((r) => ({
+    ...r,
+    ...(roomTexts[r.id] || {}),
+  }));
+  const notroRoom = {
+    ...baseNotroRoom,
+    ...(roomTexts.notro || {}),
+  };
+
   const [lightbox, setLightbox] = useState({
     isOpen: false,
     images: [],
@@ -242,16 +218,11 @@ export function Superior({ lang = 'ES', setLang = () => {}, navigate }) {
   });
 
   const openLightbox = (images, index, title) => {
-    setLightbox({
-      isOpen: true,
-      images,
-      index,
-      title,
-    });
+    setLightbox({ isOpen: true, images, index, title });
   };
 
   const closeLightbox = () => {
-    setLightbox({ ...lightbox, isOpen: false });
+    setLightbox((prev) => ({ ...prev, isOpen: false }));
   };
 
   const lightboxPrev = () => {
@@ -275,7 +246,6 @@ export function Superior({ lang = 'ES', setLang = () => {}, navigate }) {
       if (e.key === 'ArrowLeft') lightboxPrev();
       if (e.key === 'ArrowRight') lightboxNext();
     };
-
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [lightbox.isOpen]);
@@ -300,23 +270,20 @@ export function Superior({ lang = 'ES', setLang = () => {}, navigate }) {
 
   return (
     <div className="min-h-screen bg-[#F9F8F5] text-[#28211A] overflow-x-hidden">
-      
-      {/* 1. Navbar en blanco sobre el Hero */}
       <Navbar lang={lang} setLang={setLang} darkText={false} navigate={navigate} />
 
-      {/* 2. HERO ESTÁTICO DE SECCIÓN */}
       <section className="relative w-full h-[85vh] lg:h-[840px] bg-[#2C3E35] overflow-hidden select-none">
         <img
           src="/images/habitacionSuperior.png"
           onError={handleImgErrorFallback}
-          alt="Habitaciones Superior Patagonia House"
+          alt="Superior Patagonia House"
           className="w-full h-full object-cover"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/35 via-transparent to-black/75 pointer-events-none" />
 
         <div className="absolute inset-0 z-20 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 flex flex-col justify-end items-center text-center pb-14 sm:pb-16">
           <span className="font-sans text-xs sm:text-sm uppercase tracking-[0.25em] text-white/90 font-medium mb-2 drop-shadow-sm">
-            HABITACIONES
+            {t.heroLabel}
           </span>
           <h1 className="font-serif text-white text-4xl sm:text-5xl lg:text-6xl font-normal tracking-wide drop-shadow-md">
             Superior
@@ -325,163 +292,148 @@ export function Superior({ lang = 'ES', setLang = () => {}, navigate }) {
       </section>
 
       <main className="pt-8 md:pt-12">
-        
-        {/* 3. BREADCRUMB */}
         <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pt-2 pb-2">
           <p className="font-sans text-xs md:text-sm text-[#8C8377] font-medium tracking-wide flex items-center gap-1.5">
             <button
               onClick={goHome}
               className="hover:text-[#2C3E35] hover:underline cursor-pointer transition-colors"
             >
-              Home
+              {t.breadcrumbHome}
             </button>
             <span>/</span>
             <button
               onClick={goRooms}
               className="hover:text-[#2C3E35] hover:underline cursor-pointer transition-colors"
             >
-              Habitaciones
+              {t.breadcrumbRooms}
             </button>
             <span>/</span>
             <span className="text-[#C88E4B]">Superior</span>
           </p>
         </section>
 
-        {/* 4. PRIMER GRUPO DE HABITACIONES SUPERIOR (2 Personas) */}
         <div className="flex flex-col divide-y divide-[#2C3E35]/10">
           {superiorRoomsGroup1.map((room) => (
             <RoomCard
               key={room.id}
               room={room}
+              t={t}
               onOpenLightbox={openLightbox}
               onReserveClick={() => openBooking(room.id)}
             />
           ))}
         </div>
 
-        {/* 5. PRIMERA SECCIÓN AMENIDADES (2 Personas) */}
         <section className="bg-[#F9F8F5] py-8 md:py-12 border-t border-[#8C8377]/15">
           <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
             <img
               src="/images/ameneidadesSuperior.png"
               onError={handleImgErrorFallback}
-              alt="Amenidades Habitaciones Superior 2 Personas"
+              alt="Amenidades Superior Patagonia House"
               className="w-full h-auto object-contain"
             />
           </div>
         </section>
 
-        {/* 6. HABITACIÓN NOTRO (3 Personas) */}
         <div className="border-t border-[#2C3E35]/10">
           <RoomCard
             room={notroRoom}
+            t={t}
             onOpenLightbox={openLightbox}
             onReserveClick={() => openBooking(notroRoom.id)}
           />
         </div>
 
-        {/* 7. SEGUNDA SECCIÓN AMENIDADES (Notro / 3 Personas) */}
         <section className="bg-[#F9F8F5] py-8 md:py-12 border-t border-[#8C8377]/15">
           <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
             <img
               src="/images/ameneidadesNotro.png"
               onError={handleImgErrorFallback}
-              alt="Amenidades Habitación Notro 3 Personas"
+              alt="Amenidades Notro Patagonia House"
               className="w-full h-auto object-contain"
             />
           </div>
         </section>
 
-        {/* 8. SECCIÓN INFORMACIÓN ÚTIL */}
         <section className="relative w-full py-16 md:py-24 bg-[#2C3E35] overflow-hidden">
           <img
             src="/images/infoUtil.png"
-            alt="Fondo Información Útil"
+            alt={t.usefulInfoBgAlt}
             className="absolute inset-0 w-full h-full object-cover z-0"
           />
-          <div className="absolute inset-0 bg-black/50 z-10 pointer-events-none"></div>
+          <div className="absolute inset-0 bg-black/50 z-10 pointer-events-none" />
 
           <div className="relative z-20 max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 text-white">
             <h2 className="font-serif text-3xl sm:text-4xl font-normal mb-10">
-              Información útil
+              {t.usefulInfoTitle}
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
               <div className="bg-black/40 backdrop-blur-md border border-white/15 p-6 sm:p-8 flex flex-col gap-4 font-sans text-xs sm:text-sm font-light leading-relaxed">
                 <h3 className="font-sans font-medium text-base text-white">
-                  Desayuno Patagónico
+                  {t.breakfastTitle}
                 </h3>
-                <p>
-                  Una propuesta matutina elaborada diariamente a partir de ingredientes locales, panadería artesanal de la casa, charcutería regional y frutas de estación. El punto de partida ideal para planificar tu jornada de exploración en Aysén.
-                </p>
+                <p>{t.breakfastIntro}</p>
                 <p className="mt-2">
-                  <strong className="font-medium text-white block">Lugar y Horarios:</strong>
-                  Todos los días de 07:00 a 10:00 hrs en Restaurant Bòrek.
+                  <strong className="font-medium text-white block">{t.breakfastPlaceLabel}</strong>
+                  {t.breakfastPlaceText}
                 </p>
                 <p>
-                  <strong className="font-medium text-white block">Box Lunch de Expedición:</strong>
-                  Disponible para salidas tempranas con aviso previo.
+                  <strong className="font-medium text-white block">{t.breakfastBoxLabel}</strong>
+                  {t.breakfastBoxText}
                 </p>
                 <p>
-                  <strong className="font-medium text-white block">Requerimientos Especiales:</strong>
-                  Adaptamos la propuesta a dietas vegetarianas, veganas o restricciones alimentarias notificadas con anticipación.
+                  <strong className="font-medium text-white block">{t.breakfastSpecialLabel}</strong>
+                  {t.breakfastSpecialText}
                 </p>
               </div>
 
               <div className="bg-black/40 backdrop-blur-md border border-white/15 p-6 sm:p-8 flex flex-col gap-4 font-sans text-xs sm:text-sm font-light leading-relaxed">
                 <h3 className="font-sans font-medium text-base text-white">
-                  Check-in y Recepción
+                  {t.checkinTitle}
                 </h3>
                 <div>
-                  <strong className="font-medium text-white block mb-1">Horarios:</strong>
+                  <strong className="font-medium text-white block mb-1">{t.checkinHoursLabel}</strong>
                   <ul className="list-disc list-inside space-y-1">
-                    <li>Check-in: desde las 15:00 hrs.</li>
-                    <li>Check-out: hasta las 12:00 hrs.</li>
-                    <li>Recepción: De 08:00 a 22:00 hrs.</li>
+                    {t.checkinItems.map((item, idx) => (
+                      <li key={idx}>{item}</li>
+                    ))}
                   </ul>
                 </div>
-                <p className="mt-2">
-                  Early check-in y late check-out disponibles, sujetos a disponibilidad.
-                </p>
+                <p className="mt-2">{t.checkinNote}</p>
               </div>
 
               <div className="bg-black/40 backdrop-blur-md border border-white/15 p-6 sm:p-8 flex flex-col gap-4 font-sans text-xs sm:text-sm font-light leading-relaxed">
                 <h3 className="font-sans font-medium text-base text-white">
-                  Camas extras
+                  {t.extraBedsTitle}
                 </h3>
-                <p>
-                  Para mayor comodidad de nuestros huéspedes, contamos con la opción de camas adicionales en algunas de nuestras habitaciones.
-                </p>
+                <p>{t.extraBedsIntro}</p>
                 <ul className="list-disc list-inside space-y-1">
-                  <li>Disponibilidad sujeta a confirmación previa.</li>
-                  <li>Se puede aplicar un cargo adicional por persona/noche.</li>
-                  <li>Es necesario solicitarla al momento de la reserva o con anticipación a tu llegada.</li>
+                  {t.extraBedsItems.map((item, idx) => (
+                    <li key={idx}>{item}</li>
+                  ))}
                 </ul>
-                <p className="mt-2">
-                  De esta manera aseguramos que tu estadía sea lo más confortable y adaptada a tus necesidades.
-                </p>
+                <p className="mt-2">{t.extraBedsNote}</p>
               </div>
             </div>
           </div>
         </section>
-
       </main>
 
-      {/* 9. MODAL LIGHTBOX EXPANDIDO */}
       {lightbox.isOpen && (
         <div className="fixed inset-0 z-50 bg-black/90 backdrop-blur-md flex flex-col justify-between p-6 text-white animate-fadeIn">
           <div className="flex justify-between items-center max-w-[1440px] w-full mx-auto">
             <div>
               <h3 className="font-serif text-2xl text-[#C88E4B]">{lightbox.title}</h3>
               <p className="font-sans text-xs text-white/70">
-                Imagen {lightbox.index + 1} de {lightbox.images.length}
+                {t.imageWord} {lightbox.index + 1} {t.ofWord} {lightbox.images.length}
               </p>
             </div>
 
             <button
               onClick={closeLightbox}
               className="p-2 text-white/80 hover:text-white transition-colors cursor-pointer"
-              aria-label="Cerrar vista ampliada"
+              aria-label={t.closeLightbox}
             >
               <svg className="w-8 h-8 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="1.5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 18L18 6M6 6l12 12" />
@@ -492,7 +444,7 @@ export function Superior({ lang = 'ES', setLang = () => {}, navigate }) {
           <div className="relative flex-1 flex items-center justify-center my-4 overflow-hidden">
             <img
               src={lightbox.images[lightbox.index]}
-              alt={`${lightbox.title} ampliada`}
+              alt={`${lightbox.title} ${t.expanded}`}
               onError={handleImgErrorFallback}
               className="max-h-[82vh] max-w-[90vw] object-contain shadow-2xl transition-all duration-300"
             />
@@ -502,7 +454,7 @@ export function Superior({ lang = 'ES', setLang = () => {}, navigate }) {
                 <button
                   onClick={lightboxPrev}
                   className="absolute left-2 sm:left-6 top-1/2 -translate-y-1/2 p-3 bg-black/50 hover:bg-black/80 text-white transition-colors cursor-pointer rounded-full"
-                  aria-label="Anterior"
+                  aria-label={t.prev}
                 >
                   <svg className="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15.75 19.5L8.25 12l7.5-7.5" />
@@ -512,7 +464,7 @@ export function Superior({ lang = 'ES', setLang = () => {}, navigate }) {
                 <button
                   onClick={lightboxNext}
                   className="absolute right-2 sm:right-6 top-1/2 -translate-y-1/2 p-3 bg-black/50 hover:bg-black/80 text-white transition-colors cursor-pointer rounded-full"
-                  aria-label="Siguiente"
+                  aria-label={t.next}
                 >
                   <svg className="w-6 h-6 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="2">
                     <path strokeLinecap="round" strokeLinejoin="round" d="M8.25 4.5l7.5 7.5-7.5 7.5" />
@@ -523,13 +475,12 @@ export function Superior({ lang = 'ES', setLang = () => {}, navigate }) {
           </div>
 
           <div className="text-center font-sans text-xs text-white/50">
-            Usa las flechas del teclado o los botones para navegar
+            {t.lightboxHint}
           </div>
         </div>
       )}
 
-      {/* 10. Footer */}
-      <Footer />
+      <Footer lang={lang} />
     </div>
   );
 }
