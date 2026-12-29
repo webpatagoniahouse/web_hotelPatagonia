@@ -23,6 +23,46 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
     fecha: '',
     horario: '',
   });
+  const [sending, setSending] = useState(false);
+  const [status, setStatus] = useState(null);
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    setSending(true);
+    setStatus(null);
+
+    try {
+      const res = await fetch('/api/enviar-reserva', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ tipo: 'tinajas', ...formData }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        throw new Error(data.error || 'No se pudo enviar la solicitud.');
+      }
+
+      setStatus({
+        type: 'success',
+        message: '¡Solicitud enviada! Te contactaremos pronto para confirmar tu reserva.',
+      });
+      setFormData({
+        nombre: '',
+        apellido: '',
+        email: '',
+        telefono: '',
+        medioContacto: '',
+        personas: '',
+        fecha: '',
+        horario: '',
+      });
+    } catch (err) {
+      setStatus({ type: 'error', message: err.message });
+    } finally {
+      setSending(false);
+    }
+  };
 
   const nextGallery = () => {
     setCurrentGalleryIndex((prev) => (prev + 1) % galleryImages.length);
@@ -246,7 +286,7 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
               </div>
 
               <div className="bg-[#EFECE6] p-6 sm:p-8 border border-[#2C3E35]/10 flex flex-col gap-4">
-                <form onSubmit={(e) => e.preventDefault()} className="flex flex-col gap-4">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
@@ -367,11 +407,24 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
                     </div>
                   </div>
 
+                  {status && (
+                    <p
+                      className={`font-sans text-xs sm:text-sm p-3 border ${
+                        status.type === 'success'
+                          ? 'bg-[#2C3E35]/10 border-[#2C3E35]/30 text-[#2C3E35]'
+                          : 'bg-red-50 border-red-200 text-red-700'
+                      }`}
+                    >
+                      {status.message}
+                    </p>
+                  )}
+
                   <button
                     type="submit"
-                    className="w-full bg-[#2C3E35] text-white font-sans text-sm font-medium py-3 hover:bg-[#1f2d26] transition-colors mt-3 cursor-pointer"
+                    disabled={sending}
+                    className="w-full bg-[#2C3E35] text-white font-sans text-sm font-medium py-3 hover:bg-[#1f2d26] transition-colors mt-3 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    Enviar
+                    {sending ? 'Enviando...' : 'Enviar'}
                   </button>
                 </form>
               </div>
