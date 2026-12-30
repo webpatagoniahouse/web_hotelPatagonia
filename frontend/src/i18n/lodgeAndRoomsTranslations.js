@@ -4,104 +4,64 @@ export const lodgeAndRoomsTranslations = {
       breadcrumbHome: 'Home',
       breadcrumbSection: 'El Lodge',
       breadcrumbCurrent: 'Sustentabilidad',
-      heroAlt: 'Sustentabilidad y energía limpia en Patagonia House',
+      heroAlt: 'Sustentabilidad Patagonia House',
+      certTurismoAlt: 'Distinción Turismo Sustentable SERNATUR',
       intro1:
-        'En Patagonia House estamos comprometidos con un turismo sustentable, que cuida el entorno, valora la cultura local, y apoya a nuestra comunidad.',
-      intro2: '¡Tú también eres parte de este compromiso!',
-      certTurismoAlt: 'Distinción Turismo Sustentable',
-      certSernaturAlt: 'Servicio Turístico Registrado SERNATUR',
+        'En Patagonia House fusionamos una hospitalidad boutique íntima y personalizada con una operación consciente y de mínimo impacto en la Región de Aysén. Orgullosamente avalados con el Sello S de SERNATUR.',
       pillars: [
         {
-          id: 'agua',
-          title: 'Cuidamos el agua',
+          id: 'entorno',
+          title: 'Cuidamos el entorno natural',
           description:
-            'Utilizamos aguas de vertiente y aguas lluvias para riego. Además de duchas y grifería de bajo consumo. ¿Nos ayudas? Puedes elegir no cambiar toallas o sábanas todos los días.',
-          icon: '/images/logge/icono_agua.svg',
+            'Sabemos que los recursos de la Patagonia son valiosos y limitados, por eso actuamos con responsabilidad en cada actividad y operación, aplicando el principio Leave No Trace para minimizar nuestro impacto.',
         },
         {
           id: 'energia',
-          title: 'Ahorramos energía',
+          title: 'Eficiencia energética',
           description:
-            'Iluminación LED y sensores de movimiento. Aprovechamos al máximo la luz natural. Apaga luces y equipos al salir.',
-          icon: '/images/logge/icono_energia.svg',
+            'Desde 2024 avanzamos hacia el off-grid con 70 paneles solares de última generación, 6 inversores de 5kW y 100kW en baterías de litio. Desde 2026 integramos bombas de calor, que aprovechan la energía del aire para generar calefacción con una eficiencia hasta tres veces mayor que los sistemas tradicionales. Gracias a estas medidas usamos menos energía, reducimos emisiones de carbono y dejamos atrás el consumo de combustibles fósiles.',
         },
         {
-          id: 'impacto',
-          title: 'Tu visita tiene impacto',
+          id: 'comunidad',
+          title: 'Economía circular y comunidad local',
           description:
-            'Con pequeñas acciones, tú puedes marcar la diferencia. Gracias por ayudarnos a conservar la Patagonia.',
-          icon: '/images/logge/icono_handmade.svg',
+            'En nuestro restaurante Bòrek utilizamos productos frescos y locales, y contamos con un huerto propio donde cultivamos vegetales para nuestra cocina. Además, trabajamos junto a emprendimientos de la región que comparten nuestra visión sustentable, fortaleciendo la cultura y economía local.',
         },
         {
           id: 'naturaleza',
-          title: 'Protegemos la naturaleza',
+          title: 'Restauramos la naturaleza',
           description:
-            'No imprimimos más de lo necesario. Promovemos caminatas y excursiones de bajo impacto. Respeta senderos y no retires flora ni fauna.',
-          icon: '/images/logge/icono_natura.svg',
+            'Reemplazamos especies exóticas por nativas y destinamos espacios para jardines y huerto, reforzando nuestro compromiso con la biodiversidad local.',
+        },
+        {
+          id: 'construccion',
+          title: 'Construimos con respeto',
+          description:
+            'Diseñamos y mantenemos nuestra infraestructura con materiales de bajo impacto y sistemas eficientes, siempre en armonía con el patrimonio natural y cultural de la región.',
+        },
+        {
+          id: 'limpieza',
+          title: 'Limpieza responsable',
+          description:
+            'Usamos productos biodegradables y equipos de lavado y secado que ahorran agua y energía. Además, promovemos el lavado responsable de ropa de cama y toallas.',
         },
       ],
-      cards: [
-        {
-          id: 'tradiciones',
-          title: 'Valore las tradiciones y costumbres locales',
-          image: '/images/logge/tarjeta1.png',
-          paragraphs: [
-            'Antes de viajar, infórmese sobre las costumbres y tradiciones locales del destino que visitará (festividades costumbristas, efemérides, aniversarios, entre otros), para poder compartir, participar e integrarse con la comunidad de mejor manera.',
-            'Aprenda algunas expresiones en el idioma o modismos locales; con ello podrá lograr un contacto más cercano y significativo con los habitantes.',
-            'Respete y proteja todo aquello que hace de un destino un lugar único y diferente: desde su historia, arquitectura y valores culturales, hasta su música, arte, cocina, monumentos y patrimonio comunitario.',
-          ],
-        },
-        {
-          id: 'economia',
-          title: 'Apoye a la economía local',
-          image: '/images/logge/tarjeta2.png',
-          paragraphs: [
-            'Prefiera artículos de artesanía local y productos elaborados en el destino; esto le permitirá contribuir al desarrollo de las economías familiares, detallistas y de pequeña escala.',
-            'Trate con respeto y amabilidad a vendedores y artesanos locales, promoviendo una relación comercial voluntaria y justa entre productores y consumidores.',
-            'No adquiera productos que evidentemente parezcan falsificados o que estén prohibidos por las normativas nacionales o internacionales.',
-            'Al contratar tours, procure siempre recurrir al comercio establecido para evitar estafas y engaños, prefiriendo servicios turísticos operados por habitantes de la comuna o destino.',
-            'Infórmese sobre productos que cuenten con restricción legal de salida o entrada al país visitado.',
-          ],
-        },
-        {
-          id: 'medio-ambiente',
-          title: 'Respete el medio ambiente',
-          image: '/images/logge/tarjeta3.png',
-          paragraphs: [
-            'Adquiera productos que no requieran para su elaboración el uso de plantas o animales en peligro de extinción.',
-            'Prefiera salidas grupales que permitan ahorrar recursos, dinero y combustible, disminuyendo su huella de carbono mediante medios de transporte más eficientes y menos contaminantes.',
-            'Reduzca, reutilice y recicle residuos sólidos durante su viaje: lleve su propia botella rellenable, evite productos con envoltorios innecesarios y rechace bolsas plásticas cuando pueda transportarlos de otro modo.',
-            'Reduzca su consumo de agua y electricidad en los alojamientos turísticos que visite (solicite reutilizar sus toallas y sábanas por más de un día y apague luces, calefacción y aire acondicionado al salir de la habitación).',
-          ],
-        },
-        {
-          id: 'areas-silvestres',
-          title:
-            'Sea cuidadoso al visitar áreas silvestres, patrimoniales, arqueológicas u otras que le parezcan frágiles y/o valiosas.',
-          image: '/images/logge/tarjeta4.png',
-          paragraphs: [
-            'Procure regresar con toda la basura generada en su visita a estas áreas (incluso los residuos orgánicos), ya que de lo contrario podría alterar la dieta de la fauna silvestre nativa, ensuciar el paisaje y afectar al resto de los visitantes.',
-            'Elija recorridos que provoquen el menor impacto sobre el paisaje, privilegiando caminos y senderos existentes. Prefiera visitas guiadas, evitando accidentes y disminuyendo la erosión del suelo, mientras fortalece el trabajo local.',
-            'No incurra en delitos ambientales: si visita un área protegida, recuerde que existe un reglamento creado para preservar lugares y especies de gran valor ecológico.',
-            'No alimente a la fauna silvestre.',
-            'Respete la señalización e indicaciones de las comunidades existentes en la zona que visita; esto permitirá una estadía más segura para usted, su familia y el entorno.',
-            'No retire recursos naturales como piedras, fósiles, caracoles, plantas o flores de su entorno original.',
-            'Contribuya al mantenimiento de la infraestructura y equipamiento de las áreas protegidas pagando la tarifa solicitada y utilizando adecuadamente sus instalaciones.',
-          ],
-        },
-        {
-          id: 'viajero-informado',
-          title: 'Sea un viajero informado y respetuoso',
-          image: '/images/logge/tarjeta5.png',
-          paragraphs: [
-            'Cumpla las leyes y los reglamentos locales y nacionales.',
-            'Respete los derechos humanos y proteja a niños y niñas de cualquier forma de explotación, especialmente la sexual y laboral.',
-            'Infórmese sobre cómo recibir asistencia médica o ponerse en contacto con su embajada (para turistas extranjeros) en caso de emergencia.',
-            'Infórmese de las condiciones meteorológicas antes de acceder a zonas cordilleranas o de clima variable; si realiza recorridos por cuenta propia o en grupo hacia la montaña, deje registro de su visita en Carabineros, CONAF u otra institución pertinente.',
-            'Infórmese en oficinas de información turística con respaldo institucional oficial, público o privado, para obtener datos objetivos y contratar servicios que cumplan las disposiciones legales vigentes.',
-          ],
-        },
-      ],
+      principles: {
+        image: '/images/logge/tarjeta2.png',
+        title: 'Declaración de principios',
+        intro: 'Nos comprometemos a:',
+        items: [
+          'Proteger la biodiversidad y minimizar impactos.',
+          'Usar eficientemente agua, energía y recursos.',
+          'Reducir residuos y fomentar economía circular.',
+          'Respetar cultura local y comunidades de Aysén.',
+          'Garantizar igualdad y condiciones laborales justas.',
+          'Priorizar proveedores locales y productos sustentables.',
+          'Actuar con transparencia y responsabilidad permanente.',
+        ],
+        closing:
+          'Con esta declaración reafirmamos nuestro compromiso de trabajar cada día por un turismo responsable, que inspire a nuestros huéspedes y contribuya al cuidado de nuestro planeta.',
+      },
     },
     roomsSubhome: {
       heroLabel: 'HABITACIONES',
@@ -309,104 +269,64 @@ export const lodgeAndRoomsTranslations = {
       breadcrumbHome: 'Home',
       breadcrumbSection: 'The Lodge',
       breadcrumbCurrent: 'Sustainability',
-      heroAlt: 'Sustainability and clean energy at Patagonia House',
+      heroAlt: 'Patagonia House Sustainability',
+      certTurismoAlt: 'SERNATUR Sustainable Tourism Distinction',
       intro1:
-        'At Patagonia House we are committed to sustainable tourism that cares for the environment, values local culture, and supports our community.',
-      intro2: 'You are also part of this commitment!',
-      certTurismoAlt: 'Sustainable Tourism Distinction',
-      certSernaturAlt: 'SERNATUR Registered Tourist Service',
+        'At Patagonia House we blend intimate, personalized boutique hospitality with a conscious, low-impact operation in the Aysén Region. Proudly certified with the SERNATUR S Seal.',
       pillars: [
         {
-          id: 'agua',
-          title: 'We care for water',
+          id: 'entorno',
+          title: 'We care for the natural environment',
           description:
-            'We use spring water and rainwater for irrigation, along with low-flow showers and faucets. Would you like to help? You can choose not to change towels or sheets every day.',
-          icon: '/images/logge/icono_agua.svg',
+            'We know Patagonia’s resources are valuable and limited, so we act responsibly in every activity and operation, applying Leave No Trace principles to minimize our impact.',
         },
         {
           id: 'energia',
-          title: 'We save energy',
+          title: 'Energy efficiency',
           description:
-            'LED lighting and motion sensors. We make the most of natural daylight. Please turn off lights and devices when leaving.',
-          icon: '/images/logge/icono_energia.svg',
+            'Since 2024 we have moved toward off-grid living with 70 next-generation solar panels, 6 5kW inverters, and 100kW in lithium batteries. Since 2026 we integrated heat pumps that harness air energy for heating with up to three times the efficiency of traditional systems. Thanks to these measures we use less energy, reduce carbon emissions, and leave fossil fuel consumption behind.',
         },
         {
-          id: 'impacto',
-          title: 'Your visit has an impact',
+          id: 'comunidad',
+          title: 'Circular economy & local community',
           description:
-            'With small actions, you can make a difference. Thank you for helping us conserve Patagonia.',
-          icon: '/images/logge/icono_handmade.svg',
+            'At our restaurant Bòrek we use fresh, local produce and maintain our own garden where we grow vegetables for our kitchen. We also partner with regional ventures that share our sustainable vision, strengthening local culture and economy.',
         },
         {
           id: 'naturaleza',
-          title: 'We protect nature',
+          title: 'We restore nature',
           description:
-            'We print no more than necessary. We promote low-impact hikes and excursions. Stay on the trails and do not remove flora or fauna.',
-          icon: '/images/logge/icono_natura.svg',
+            'We replace exotic species with native ones and dedicate spaces to gardens and orchards, reinforcing our commitment to local biodiversity.',
+        },
+        {
+          id: 'construccion',
+          title: 'We build with respect',
+          description:
+            'We design and maintain our infrastructure with low-impact materials and efficient systems, always in harmony with the region’s natural and cultural heritage.',
+        },
+        {
+          id: 'limpieza',
+          title: 'Responsible cleaning',
+          description:
+            'We use biodegradable products and water- and energy-saving washing and drying equipment. We also promote responsible laundering of bed linens and towels.',
         },
       ],
-      cards: [
-        {
-          id: 'tradiciones',
-          title: 'Value local traditions and customs',
-          image: '/images/logge/tarjeta1.png',
-          paragraphs: [
-            'Before traveling, learn about the local customs and traditions of the destination you will visit (traditional festivals, holidays, anniversaries, among others), so you can better share, participate, and connect with the community.',
-            'Learn a few expressions in the local language or idioms; this helps create closer and more meaningful contact with residents.',
-            'Respect and protect everything that makes a destination unique and different: from its history, architecture, and cultural values to its music, art, cuisine, monuments, and community heritage.',
-          ],
-        },
-        {
-          id: 'economia',
-          title: 'Support the local economy',
-          image: '/images/logge/tarjeta2.png',
-          paragraphs: [
-            'Prefer local crafts and products made at the destination; this contributes to the development of family-run, retail, and small-scale economies.',
-            'Treat local vendors and artisans with respect and kindness, promoting a voluntary and fair trade relationship between producers and consumers.',
-            'Do not purchase products that appear counterfeit or are prohibited by national or international regulations.',
-            'When booking tours, always use established businesses to avoid scams, preferring tourist services operated by local residents.',
-            'Learn about products subject to legal restrictions on exit from or entry into the country visited.',
-          ],
-        },
-        {
-          id: 'medio-ambiente',
-          title: 'Respect the environment',
-          image: '/images/logge/tarjeta3.png',
-          paragraphs: [
-            'Buy products that do not rely on endangered plants or animals.',
-            'Prefer group outings that save resources, money, and fuel, lowering your carbon footprint through more efficient, less polluting transportation.',
-            'Reduce, reuse, and recycle solid waste during your trip: bring your own refillable bottle, avoid unnecessarily packaged products, and decline plastic bags whenever you can carry items another way.',
-            'Reduce water and electricity consumption at the accommodations you visit (ask to reuse towels and sheets for more than one day and turn off lights, heating, and air conditioning when leaving the room).',
-          ],
-        },
-        {
-          id: 'areas-silvestres',
-          title:
-            'Be careful when visiting wilderness, heritage, archaeological, or other fragile and/or valuable areas.',
-          image: '/images/logge/tarjeta4.png',
-          paragraphs: [
-            'Pack out all trash generated during your visit to these areas (including organic waste), as leaving it behind can alter native wildlife diets, litter the landscape, and affect other visitors.',
-            'Choose routes that have the lowest impact on the landscape, sticking to existing paths and trails. Prefer guided visits to avoid accidents and reduce soil erosion while strengthening local employment.',
-            'Do not commit environmental offenses: when visiting a protected area, remember that regulations exist to preserve ecologically valuable places and species.',
-            'Do not feed wildlife.',
-            'Respect signage and instructions from local communities in the area you visit; this keeps you, your family, and the environment safer.',
-            'Do not remove natural resources such as stones, fossils, shells, plants, or flowers from their original environment.',
-            'Contribute to maintaining protected area infrastructure and equipment by paying the required fee and using facilities properly.',
-          ],
-        },
-        {
-          id: 'viajero-informado',
-          title: 'Be an informed and respectful traveler',
-          image: '/images/logge/tarjeta5.png',
-          paragraphs: [
-            'Comply with local and national laws and regulations.',
-            'Respect human rights and protect children from any form of exploitation, especially sexual and labor exploitation.',
-            'Find out how to receive medical assistance or contact your embassy (for foreign tourists) in case of emergency.',
-            'Check weather conditions before entering mountain areas or regions with changeable weather; if hiking independently or in a group, register your visit with Carabineros, CONAF, or another relevant institution.',
-            'Consult officially backed public or private tourist information offices to obtain objective information and hire services that comply with current legal regulations.',
-          ],
-        },
-      ],
+      principles: {
+        image: '/images/logge/tarjeta2.png',
+        title: 'Statement of principles',
+        intro: 'We commit to:',
+        items: [
+          'Protecting biodiversity and minimizing impacts.',
+          'Using water, energy, and resources efficiently.',
+          'Reducing waste and fostering a circular economy.',
+          'Respecting local culture and communities of Aysén.',
+          'Ensuring equality and fair working conditions.',
+          'Prioritizing local suppliers and sustainable products.',
+          'Acting with permanent transparency and responsibility.',
+        ],
+        closing:
+          'With this statement we reaffirm our commitment to working every day toward responsible tourism that inspires our guests and contributes to caring for our planet.',
+      },
     },
     roomsSubhome: {
       heroLabel: 'ROOMS',
@@ -614,104 +534,64 @@ export const lodgeAndRoomsTranslations = {
       breadcrumbHome: 'Início',
       breadcrumbSection: 'O Lodge',
       breadcrumbCurrent: 'Sustentabilidade',
-      heroAlt: 'Sustentabilidade e energia limpa na Patagonia House',
+      heroAlt: 'Sustentabilidade Patagonia House',
+      certTurismoAlt: 'Distinção Turismo Sustentável SERNATUR',
       intro1:
-        'Na Patagonia House estamos comprometidos com um turismo sustentável, que cuida do entorno, valoriza a cultura local e apoia nossa comunidade.',
-      intro2: 'Você também faz parte deste compromisso!',
-      certTurismoAlt: 'Distinção Turismo Sustentável',
-      certSernaturAlt: 'Serviço Turístico Registrado SERNATUR',
+        'Na Patagonia House unimos uma hospitalidade boutique íntima e personalizada a uma operação consciente e de mínimo impacto na Região de Aysén. Orgulhosamente certificados com o Selo S do SERNATUR.',
       pillars: [
         {
-          id: 'agua',
-          title: 'Cuidamos da água',
+          id: 'entorno',
+          title: 'Cuidamos do ambiente natural',
           description:
-            'Utilizamos águas de nascente e da chuva para irrigação, além de duchas e torneiras de baixo consumo. Quer ajudar? Você pode optar por não trocar toalhas ou lençóis todos os dias.',
-          icon: '/images/logge/icono_agua.svg',
+            'Sabemos que os recursos da Patagônia são valiosos e limitados; por isso agimos com responsabilidade em cada atividade e operação, aplicando o princípio Leave No Trace para minimizar nosso impacto.',
         },
         {
           id: 'energia',
-          title: 'Economizamos energia',
+          title: 'Eficiência energética',
           description:
-            'Iluminação LED e sensores de movimento. Aproveitamos ao máximo a luz natural. Apague luzes e equipamentos ao sair.',
-          icon: '/images/logge/icono_energia.svg',
+            'Desde 2024 avançamos rumo ao off-grid com 70 painéis solares de última geração, 6 inversores de 5kW e 100kW em baterias de lítio. Desde 2026 integramos bombas de calor, que aproveitam a energia do ar para aquecimento com eficiência até três vezes maior que sistemas tradicionais. Graças a essas medidas usamos menos energia, reduzimos emissões de carbono e deixamos para trás o consumo de combustíveis fósseis.',
         },
         {
-          id: 'impacto',
-          title: 'Sua visita tem impacto',
+          id: 'comunidad',
+          title: 'Economia circular e comunidade local',
           description:
-            'Com pequenas ações, você pode fazer a diferença. Obrigado por nos ajudar a conservar a Patagônia.',
-          icon: '/images/logge/icono_handmade.svg',
+            'Em nosso restaurante Bòrek utilizamos produtos frescos e locais e mantemos uma horta própria onde cultivamos vegetais para nossa cozinha. Além disso, trabalhamos com empreendimentos da região que compartilham nossa visão sustentável, fortalecendo a cultura e economia local.',
         },
         {
           id: 'naturaleza',
-          title: 'Protegemos a natureza',
+          title: 'Restauramos a natureza',
           description:
-            'Não imprimimos mais do que o necessário. Promovemos caminhadas e passeios de baixo impacto. Respeite as trilhas e não retire flora nem fauna.',
-          icon: '/images/logge/icono_natura.svg',
+            'Substituímos espécies exóticas por nativas e destinamos espaços para jardins e horta, reforçando nosso compromisso com a biodiversidade local.',
+        },
+        {
+          id: 'construccion',
+          title: 'Construímos com respeito',
+          description:
+            'Projetamos e mantemos nossa infraestrutura com materiais de baixo impacto e sistemas eficientes, sempre em harmonia com o patrimônio natural e cultural da região.',
+        },
+        {
+          id: 'limpieza',
+          title: 'Limpeza responsável',
+          description:
+            'Usamos produtos biodegradáveis e equipamentos de lavagem e secagem que economizam água e energia. Além disso, promovemos a lavagem responsável de roupas de cama e toalhas.',
         },
       ],
-      cards: [
-        {
-          id: 'tradiciones',
-          title: 'Valorize as tradições e costumes locais',
-          image: '/images/logge/tarjeta1.png',
-          paragraphs: [
-            'Antes de viajar, informe-se sobre os costumes e tradições locais do destino que visitará (festividades típicas, feriados, aniversários, entre outros), para compartilhar, participar e se integrar melhor à comunidade.',
-            'Aprenda algumas expressões no idioma ou modismos locais; isso proporciona um contato mais próximo e significativo com os moradores.',
-            'Respeite e proteja tudo o que torna um destino único e diferente: história, arquitetura, valores culturais, música, arte, culinária, monumentos e patrimônio comunitário.',
-          ],
-        },
-        {
-          id: 'economia',
-          title: 'Apoie a economia local',
-          image: '/images/logge/tarjeta2.png',
-          paragraphs: [
-            'Prefira artesanatos locais e produtos elaborados no destino; isso contribui para o desenvolvimento das economias familiares, do pequeno comércio e de produtores locais.',
-            'Trate com respeito e gentileza vendedores e artesãos locais, promovendo uma relação comercial voluntária e justa.',
-            'Não adquira produtos que pareçam falsificados ou proibidos pelas normas nacionais ou internacionais.',
-            'Ao contratar passeios, dê preferência ao comércio estabelecido para evitar golpes, escolhendo serviços operados por moradores locais.',
-            'Informe-se sobre produtos com restrição legal de saída ou entrada no país visitado.',
-          ],
-        },
-        {
-          id: 'medio-ambiente',
-          title: 'Respeite o meio ambiente',
-          image: '/images/logge/tarjeta3.png',
-          paragraphs: [
-            'Adquira produtos que não utilizem plantas ou animais ameaçados de extinção.',
-            'Prefira saídas em grupo que economizem recursos, dinheiro e combustível, reduzindo sua pegada de carbono com transportes mais eficientes.',
-            'Reduza, reutilize e recicle resíduos sólidos durante sua viagem: leve sua própria garrafa reutilizável, evite embalagens desnecessárias e recuse sacolas plásticas.',
-            'Reduza o consumo de água e energia nos alojamentos que visitar (peça para reutilizar toalhas e lençóis e apague luzes, aquecimento e ar-condicionado ao sair).',
-          ],
-        },
-        {
-          id: 'areas-silvestres',
-          title:
-            'Tenha cuidado ao visitar áreas silvestres, patrimoniais, arqueológicas ou frágeis e/ou valiosas.',
-          image: '/images/logge/tarjeta4.png',
-          paragraphs: [
-            'Leve de volta todo o lixo gerado na visita (inclusive resíduos orgânicos), evitando alterar a dieta da fauna nativa e preservar a paisagem.',
-            'Escolha roteiros de menor impacto, priorizando caminhos e trilhas existentes. Prefira visitas guiadas para evitar acidentes, reduzir a erosão do solo e fortalecer o trabalho local.',
-            'Não cometa crimes ambientais: em áreas protegidas, há regras criadas para preservar lugares e espécies de grande valor ecológico.',
-            'Não alimente a fauna silvestre.',
-            'Respeite a sinalização e as orientações das comunidades locais para garantir uma estadia mais segura.',
-            'Não retire recursos naturais como pedras, fósseis, conchas, plantas ou flores de seu ambiente original.',
-            'Contribua com a manutenção das áreas protegidas pagando a taxa solicitada e usando corretamente as instalações.',
-          ],
-        },
-        {
-          id: 'viajero-informado',
-          title: 'Seja um viajante informado e respeitoso',
-          image: '/images/logge/tarjeta5.png',
-          paragraphs: [
-            'Cumpra as leis e os regulamentos locais e nacionais.',
-            'Respeite os direitos humanos e proteja crianças de qualquer forma de exploração, especialmente sexual e trabalhista.',
-            'Informe-se sobre como obter assistência médica ou contatar sua embaixada (para turistas estrangeiros) em caso de emergência.',
-            'Verifique as condições meteorológicas antes de acessar áreas de montanha ou clima variável; ao fazer trilhas por conta própria, registre sua visita em Carabineros, CONAF ou instituição pertinente.',
-            'Busque informações em escritórios turísticos oficiais para contratar serviços que cumpram a legislação vigente.',
-          ],
-        },
-      ],
+      principles: {
+        image: '/images/logge/tarjeta2.png',
+        title: 'Declaração de princípios',
+        intro: 'Comprometemo-nos a:',
+        items: [
+          'Proteger a biodiversidade e minimizar impactos.',
+          'Usar eficientemente água, energia e recursos.',
+          'Reduzir resíduos e fomentar a economia circular.',
+          'Respeitar a cultura local e as comunidades de Aysén.',
+          'Garantir igualdade e condições de trabalho justas.',
+          'Priorizar fornecedores locais e produtos sustentáveis.',
+          'Agir com transparência e responsabilidade permanente.',
+        ],
+        closing:
+          'Com esta declaração reafirmamos nosso compromisso de trabalhar todos os dias por um turismo responsável, que inspire nossos hóspedes e contribua para o cuidado do nosso planeta.',
+      },
     },
     roomsSubhome: {
       heroLabel: 'QUARTOS',
