@@ -13,7 +13,7 @@ export function Ecosystem({ lang = 'ES', navigate }) {
   };
 
   const handleImgError = (e, link) => {
-    if (link === '/experiencias/salvaje-corazon' && e.target.src.includes('heroSalvaje.png')) {
+    //if (link === '/experiencias/salvaje-corazon' && e.target.src.includes('heroSalvaje.png')) {
       e.target.src = '/images/exploracionHome.png';
     }
   };
