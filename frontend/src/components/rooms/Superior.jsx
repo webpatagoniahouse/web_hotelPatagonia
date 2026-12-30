@@ -67,11 +67,19 @@ const baseNotroRoom = {
   ],
 };
 
-function RoomCard({ room, t, onReserveClick }) {
+function RoomCard({ room, t, onReserveClick, reversed = false }) {
   return (
     <section className="w-full py-12 md:py-16">
-      <div className="grid grid-cols-1 lg:grid-cols-[38%_62%] items-center">
-        <div className="flex flex-col items-center justify-center text-center px-6 md:px-12 lg:pl-20 lg:pr-12 pb-8 lg:pb-0">
+      <div
+        className={`grid grid-cols-1 items-center ${
+          reversed ? 'lg:grid-cols-[62%_38%]' : 'lg:grid-cols-[38%_62%]'
+        }`}
+      >
+        <div
+          className={`flex flex-col items-center justify-center text-center px-6 md:px-12 pb-8 lg:pb-0 ${
+            reversed ? 'lg:order-2 lg:pl-12 lg:pr-20' : 'lg:order-1 lg:pl-20 lg:pr-12'
+          }`}
+        >
           <h2 className="font-serif text-[#C88E4B] text-3xl sm:text-4xl lg:text-5xl font-normal mb-3">
             {room.name}
           </h2>
@@ -90,7 +98,13 @@ function RoomCard({ room, t, onReserveClick }) {
           </button>
         </div>
 
-        <RoomGallery images={room.images} alt={room.name} />
+        <div className={reversed ? 'lg:order-1' : 'lg:order-2'}>
+          <RoomGallery
+            images={room.images}
+            fallbackImages={room.fallbackImages}
+            alt={room.name}
+          />
+        </div>
       </div>
     </section>
   );
@@ -173,11 +187,12 @@ export function Superior({ lang = 'ES', setLang = () => {}, navigate }) {
         </section>
 
         <div className="flex flex-col divide-y divide-[#2C3E35]/10">
-          {superiorRoomsGroup1.map((room) => (
+          {superiorRoomsGroup1.map((room, idx) => (
             <RoomCard
               key={room.id}
               room={room}
               t={t}
+              reversed={idx % 2 === 1}
               onReserveClick={() => openBooking(room.id)}
             />
           ))}
