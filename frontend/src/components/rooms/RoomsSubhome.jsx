@@ -218,7 +218,7 @@ export function RoomsSubhome({ lang = 'ES', setLang = () => {}, navigate }) {
                     {room.description}
                   </p>
                   <div>
-                    <span className="inline-block font-sans text-xs sm:text-sm text-white underline underline-offset-4 group-hover:text-[#C88E4B] transition-colors">
+                    <span className="inline-block font-sans text-xs sm:text-sm text-white border border-white/80 px-5 py-1.5 mt-2 group-hover:bg-white group-hover:text-[#2C3E35] transition-colors duration-300">
                       {t.viewRooms}
                     </span>
                   </div>
