@@ -148,29 +148,102 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
         </section>
 
         <section className="max-w-[1020px] mx-auto px-6 md:px-12 py-8 md:py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 justify-items-center">
-            <div
-              onClick={scrollToReservas}
-              className="group cursor-pointer flex flex-col items-center w-full max-w-[420px] transition-transform duration-300 hover:-translate-y-1"
-            >
-              <img
-                src="/images/programa1tinaja.png"
-                onError={handleImgError}
-                alt={t.prog1Alt}
-                className="w-full h-auto object-contain shadow-sm border border-[#2C3E35]/10 group-hover:shadow-md transition-shadow"
-              />
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-stretch">
+            {/* Programa 1 */}
+            <div className="flex flex-col h-full w-full border border-[#C88E4B]/40 bg-[#F9F8F5] p-8 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
+              <div className="text-[#C88E4B] mb-5">
+                <svg className="w-9 h-9 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="1.2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 13h16l-1.5 6h-13L4 13zm3-3c0-1.5 1-2.5 1-4m4 4c0-1.5 1-2.5 1-4m4 4c0-1.5 1-2.5 1-4" />
+                </svg>
+              </div>
+
+              <span className="font-sans text-[11px] uppercase tracking-widest text-[#8C8377] font-medium mb-2">
+                PROGRAMA 1 – ESTADÍA Y TINAJAS
+              </span>
+              <h3 className="font-serif text-[#2C3E35] text-2xl sm:text-3xl font-normal leading-snug mb-6">
+                Descanso, tinajas y sabores
+              </h3>
+
+              <div className="font-sans text-[#28211A]/85 text-sm leading-relaxed space-y-5">
+                <div>
+                  <p className="font-semibold text-[#28211A] mb-2">Incluye:</p>
+                  <ul className="space-y-1 font-light">
+                    <li>· Habitación matrimonial</li>
+                    <li>· Cena a la carta para dos personas</li>
+                    <li>· Desayuno incluido</li>
+                    <li>· 3 horas de tinaja</li>
+                    <li>· Uso de bata y toallas</li>
+                    <li>· Tragos a elección</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p className="font-semibold text-[#28211A] mb-2">Paquetes disponibles:</p>
+                  <ul className="space-y-1 font-light">
+                    <li>2 personas — habitación doble</li>
+                    <li>3 personas — habitación triple</li>
+                    <li>4 personas — habitación cuádruple</li>
+                    <li>Grupos más grandes — programa personalizado</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-auto pt-8">
+                <button
+                  type="button"
+                  onClick={scrollToReservas}
+                  className="bg-[#2C3E35] text-white font-sans text-xs sm:text-sm tracking-wide px-6 py-3 hover:bg-[#1f2d26] transition-colors cursor-pointer"
+                >
+                  Consultar disponibilidad
+                </button>
+              </div>
             </div>
 
-            <div
-              onClick={scrollToReservas}
-              className="group cursor-pointer flex flex-col items-center w-full max-w-[420px] transition-transform duration-300 hover:-translate-y-1"
-            >
-              <img
-                src="/images/programa2tinaja.png"
-                onError={handleImgError}
-                alt={t.prog2Alt}
-                className="w-full h-auto object-contain shadow-sm border border-[#2C3E35]/10 group-hover:shadow-md transition-shadow"
-              />
+            {/* Programa 2 */}
+            <div className="flex flex-col h-full w-full border border-[#C88E4B]/40 bg-[#F9F8F5] p-8 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
+              <div className="text-[#C88E4B] mb-5">
+                <svg className="w-9 h-9 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="1.2">
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 13h16l-1.5 6h-13L4 13zm3-3c0-1.5 1-2.5 1-4m4 4c0-1.5 1-2.5 1-4m4 4c0-1.5 1-2.5 1-4" />
+                </svg>
+              </div>
+
+              <span className="font-sans text-[11px] uppercase tracking-widest text-[#8C8377] font-medium mb-2">
+                PROGRAMA 2 – TINAJAS Y GASTRONOMÍA
+              </span>
+              <h3 className="font-serif text-[#2C3E35] text-2xl sm:text-3xl font-normal leading-snug mb-6">
+                Tinajas y mesa patagónica
+              </h3>
+
+              <div className="font-sans text-[#28211A]/85 text-sm leading-relaxed space-y-5">
+                <div>
+                  <p className="font-semibold text-[#28211A] mb-2">Incluye:</p>
+                  <ul className="space-y-1 font-light">
+                    <li>· Almuerzo o cena a la carta</li>
+                    <li>· 3 horas de tinaja</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p className="font-semibold text-[#28211A] mb-2">Paquetes disponibles:</p>
+                  <ul className="space-y-1 font-light">
+                    <li>2 personas</li>
+                    <li>3 personas</li>
+                    <li>4 personas</li>
+                    <li>5 personas</li>
+                    <li>Grupos más grandes — programa personalizado</li>
+                  </ul>
+                </div>
+              </div>
+
+              <div className="mt-auto pt-8">
+                <button
+                  type="button"
+                  onClick={scrollToReservas}
+                  className="bg-[#2C3E35] text-white font-sans text-xs sm:text-sm tracking-wide px-6 py-3 hover:bg-[#1f2d26] transition-colors cursor-pointer"
+                >
+                  Consultar disponibilidad
+                </button>
+              </div>
             </div>
           </div>
         </section>
