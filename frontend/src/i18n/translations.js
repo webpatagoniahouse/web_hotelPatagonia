@@ -331,7 +331,7 @@ export const translations = {
           {
             title: 'Exploração',
             text: 'Mergulhe na imensidão selvagem de Aysén.',
-            img: '/images/salvajeCorazon/heroSalvaje.png',
+            img: '/images/exploracionHome.png',
             link: '/experiencias/salvaje-corazon',
           },
           {
