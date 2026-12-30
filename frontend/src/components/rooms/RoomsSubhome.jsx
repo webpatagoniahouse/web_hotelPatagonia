@@ -1,3 +1,4 @@
+import { siteMedia } from '../../config/siteMedia';
 import { useState, useEffect } from 'react';
 import { Navbar } from '../layout/Navbar';
 import { Footer } from '../layout/Footer';
@@ -11,6 +12,7 @@ export function RoomsSubhome({ lang = 'ES', setLang = () => {}, navigate }) {
 
   const [heroIndex, setHeroIndex] = useState(0);
   const [isHeroPaused, setIsHeroPaused] = useState(false);
+  const [shiftEcoRight, setShiftEcoRight] = useState(false);
 
   useEffect(() => {
     if (isHeroPaused) return;
@@ -241,83 +243,51 @@ export function RoomsSubhome({ lang = 'ES', setLang = () => {}, navigate }) {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div
+            onMouseLeave={() => setShiftEcoRight(false)}
+            className="overflow-x-auto md:overflow-hidden"
+          >
             <div
-              onClick={() => handleNavigate('/experiencias/bienestar')}
-              className="group cursor-pointer relative h-[420px] sm:h-[460px] overflow-hidden shadow-sm bg-[#EFECE6]"
+              className={`flex gap-6 transition-transform duration-500 ease-out ${
+                shiftEcoRight ? 'md:-translate-x-[calc(28%+1.5rem)]' : 'md:translate-x-0'
+              }`}
             >
-              <img
-                src="/images/tinajasubHome.png"
-                onError={(e) => {
-                  if (e.target.src.includes('tinajasubHome.png')) {
-                    e.target.src = '/images/tinajaHome.png';
-                  } else {
-                    handleImgError(e);
-                  }
-                }}
-                alt={t.ecoCards.tinajas.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent p-6 sm:p-8 flex flex-col justify-end text-white">
-                <h3 className="font-serif text-2xl sm:text-3xl mb-2 font-normal">
-                  {t.ecoCards.tinajas.title}
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-white/90 font-light leading-relaxed">
-                  {t.ecoCards.tinajas.text}
-                </p>
-              </div>
-            </div>
+              {siteMedia.roomsSubhome.ecoCards.map((media, idx) => {
+                const cardText = t.ecoCards?.[media.id] || {};
+                const isLast = idx === siteMedia.roomsSubhome.ecoCards.length - 1;
 
-            <div
-              onClick={() => handleNavigate('/experiencias/pesca-mosca')}
-              className="group cursor-pointer relative h-[420px] sm:h-[460px] overflow-hidden shadow-sm bg-[#EFECE6]"
-            >
-              <img
-                src="/images/pescasubHome.png"
-                onError={(e) => {
-                  if (e.target.src.includes('pescasubHome.png')) {
-                    e.target.src = '/images/pescaMosca/pescasubHome.png';
-                  } else {
-                    handleImgError(e);
-                  }
-                }}
-                alt={t.ecoCards.pesca.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent p-6 sm:p-8 flex flex-col justify-end text-white">
-                <h3 className="font-serif text-2xl sm:text-3xl mb-2 font-normal">
-                  {t.ecoCards.pesca.title}
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-white/90 font-light leading-relaxed">
-                  {t.ecoCards.pesca.text}
-                </p>
-              </div>
-            </div>
-
-            <div
-              onClick={() => handleNavigate('/gastronomia')}
-              className="group cursor-pointer relative h-[420px] sm:h-[460px] overflow-hidden shadow-sm bg-[#EFECE6]"
-            >
-              <img
-                src="/images/boreksubHome.png"
-                onError={(e) => {
-                  if (e.target.src.includes('boreksubHome.png')) {
-                    e.target.src = '/images/gastronomiaHome.png';
-                  } else {
-                    handleImgError(e);
-                  }
-                }}
-                alt={t.ecoCards.borek.title}
-                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent p-6 sm:p-8 flex flex-col justify-end text-white">
-                <h3 className="font-serif text-2xl sm:text-3xl mb-2 font-normal">
-                  {t.ecoCards.borek.title}
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-white/90 font-light leading-relaxed">
-                  {t.ecoCards.borek.text}
-                </p>
-              </div>
+                return (
+                  <div
+                    key={media.id}
+                    onClick={() => handleNavigate(media.link)}
+                    onMouseEnter={() => {
+                      if (isLast) setShiftEcoRight(true);
+                    }}
+                    className="group cursor-pointer relative shrink-0 w-[82%] sm:w-[46%] md:w-[29.5%] h-[420px] sm:h-[460px] overflow-hidden shadow-sm bg-[#EFECE6]"
+                  >
+                    <img
+                      src={media.img}
+                      onError={(e) => {
+                        if (media.fallbackImg && !e.target.src.includes(media.fallbackImg)) {
+                          e.target.src = media.fallbackImg;
+                        } else {
+                          handleImgError(e);
+                        }
+                      }}
+                      alt={cardText.title || media.id}
+                      className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700 ease-in-out"
+                    />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent p-6 sm:p-8 flex flex-col justify-end text-white">
+                      <h3 className="font-serif text-2xl sm:text-3xl mb-2 font-normal">
+                        {cardText.title}
+                      </h3>
+                      <p className="font-sans text-xs sm:text-sm text-white/90 font-light leading-relaxed">
+                        {cardText.text}
+                      </p>
+                    </div>
+                  </div>
+                );
+              })}
             </div>
           </div>
         </section>

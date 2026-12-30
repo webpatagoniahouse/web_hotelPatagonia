@@ -160,17 +160,21 @@ export const lodgeAndRoomsTranslations = {
         },
       ],
       ecoCards: {
+        pesca: {
+          title: 'Pesca con mosca',
+          text: 'Sumérgete en los ríos de Aysén con guías expertos en la inmensidad austral.',
+        },
+        salvaje: {
+          title: 'Salvaje Corazón',
+          text: 'Travesías privadas y expediciones de autor a tu propio ritmo por los rincones más remotos de Aysén.',
+        },
+        gastronomia: {
+          title: 'Gastronomía',
+          text: 'Cocina de origen a fuego lento, donde el territorio patagónico cobra vida.',
+        },
         tinajas: {
           title: 'Ritual de Tinajas',
           text: 'El calor del agua como pausa regenerativa en medio del bosque.',
-        },
-        pesca: {
-          title: 'Pesca & Exploración',
-          text: 'Sumérgete en los ríos de Aysén con guías expertos en la inmensidad austral.',
-        },
-        borek: {
-          title: 'Gastronomía Bòrek',
-          text: 'Cocina de origen a fuego lento, donde el territorio patagónico cobra vida.',
         },
       },
     },
@@ -461,17 +465,21 @@ export const lodgeAndRoomsTranslations = {
         },
       ],
       ecoCards: {
+        pesca: {
+          title: 'Fly Fishing',
+          text: 'Immerse yourself in the rivers of Aysén with expert guides in the southern wilderness.',
+        },
+        salvaje: {
+          title: 'Salvaje Corazón',
+          text: 'Private journeys and signature expeditions at your own pace through the remotest corners of Aysén.',
+        },
+        gastronomia: {
+          title: 'Gastronomy',
+          text: 'Slow-fire origin cuisine where the Patagonian territory comes to life.',
+        },
         tinajas: {
           title: 'Hot Tub Ritual',
           text: 'The warmth of water as a restorative pause in the middle of the forest.',
-        },
-        pesca: {
-          title: 'Fishing & Exploration',
-          text: 'Immerse yourself in the rivers of Aysén with expert guides in the southern wilderness.',
-        },
-        borek: {
-          title: 'Bòrek Gastronomy',
-          text: 'Slow-fire origin cuisine where the Patagonian territory comes to life.',
         },
       },
     },
@@ -759,17 +767,21 @@ export const lodgeAndRoomsTranslations = {
         },
       ],
       ecoCards: {
+        pesca: {
+          title: 'Pesca com mosca',
+          text: 'Mergulhe nos rios de Aysén com guias especializados na imensidão austral.',
+        },
+        salvaje: {
+          title: 'Salvaje Corazón',
+          text: 'Travessias privadas e expedições autorais no seu próprio ritmo pelos cantos mais remotos de Aysén.',
+        },
+        gastronomia: {
+          title: 'Gastronomia',
+          text: 'Cozinha de origem em fogo lento, onde o território patagônico ganha vida.',
+        },
         tinajas: {
           title: 'Ritual de Ofurôs',
           text: 'O calor da água como pausa regenerativa no meio da floresta.',
-        },
-        pesca: {
-          title: 'Pesca & Exploração',
-          text: 'Mergulhe nos rios de Aysén com guias especializados na imensidão austral.',
-        },
-        borek: {
-          title: 'Gastronomia Bòrek',
-          text: 'Cozinha de origem em fogo lento, onde o território patagônico ganha vida.',
         },
       },
     },

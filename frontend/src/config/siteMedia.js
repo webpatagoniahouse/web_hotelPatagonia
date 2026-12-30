@@ -57,4 +57,32 @@ export const siteMedia = {
       image: '/images/ubicacionHome.png',
     },
   },
+  roomsSubhome: {
+    ecoCards: [
+      {
+        id: 'pesca',
+        img: '/images/pesca_subhome.png',
+        fallbackImg: '/images/pescasubHome.png',
+        link: '/experiencias/pesca-mosca',
+      },
+      {
+        id: 'salvaje',
+        img: '/images/exploracionHome.png',
+        fallbackImg: '/images/salvajeCorazon/tour1.png',
+        link: '/experiencias/salvaje-corazon',
+      },
+      {
+        id: 'gastronomia',
+        img: '/images/boreksubHome.png',
+        fallbackImg: '/images/gastronomiaHome.png',
+        link: '/gastronomia',
+      },
+      {
+        id: 'tinajas',
+        img: '/images/tinajasubHome.png',
+        fallbackImg: '/images/tinajaHome.png',
+        link: '/experiencias/bienestar',
+      },
+    ],
+  },
 };
