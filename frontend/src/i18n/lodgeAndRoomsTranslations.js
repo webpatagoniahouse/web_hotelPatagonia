@@ -212,7 +212,7 @@ export const lodgeAndRoomsTranslations = {
       checkinHoursLabel: 'Horarios:',
       checkinItems: [
         'Check-in: desde las 15:00 hrs.',
-        'Check-out: hasta las 12:00 hrs.',
+        'Check-out: hasta las 11:00 hrs.',
         'Recepción: De 08:00 a 22:00 hrs.',
       ],
       checkinNote:
@@ -516,9 +516,9 @@ export const lodgeAndRoomsTranslations = {
       checkinTitle: 'Check-in & Reception',
       checkinHoursLabel: 'Hours:',
       checkinItems: [
-        'Check-in: from 3:00 PM.',
-        'Check-out: until 12:00 PM.',
-        'Reception: 8:00 AM to 10:00 PM.',
+        'Check-in: from 15:00 hrs.',
+        'Check-out: until 11:00 hrs.',
+        'Reception: 8:00 to 22:00 hrs.',
       ],
       checkinNote:
         'Early check-in and late check-out available, subject to availability.',
@@ -818,9 +818,9 @@ export const lodgeAndRoomsTranslations = {
       checkinTitle: 'Check-in e Recepção',
       checkinHoursLabel: 'Horários:',
       checkinItems: [
-        'Check-in: a partir das 15h.',
-        'Check-out: até as 12h.',
-        'Recepção: Das 08h às 22h.',
+        'Check-in: a partir das 15:00 hrs.',
+        'Check-out: até as 11:00 hrs.',
+        'Recepção: Das 08:00 às 22:00 hrs.',
       ],
       checkinNote:
         'Early check-in e late check-out disponíveis, sujeitos à disponibilidade.',
