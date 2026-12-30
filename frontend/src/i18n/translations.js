@@ -51,20 +51,14 @@ export const translations = {
           {
             title: 'Refugio',
             text: 'El arte de la pausa y el silencio patagónico.',
-            img: '/images/refugioHome.png',
-            link: '/habitaciones',
           },
           {
             title: 'Exploración',
             text: 'Sumérgete en la inmensidad salvaje de Aysén.',
-            img: '/images/exploracionHome.png',
-            link: '/experiencias/salvaje-corazon',
           },
           {
             title: 'Gastronomía',
             text: 'Cocina de origen a fuego lento y sabor local.',
-            img: '/images/gastronomiaHome.png',
-            link: '/gastronomia',
           },
         ],
       },
@@ -81,32 +75,24 @@ export const translations = {
             id: 'standard',
             title: 'Standard',
             description: 'Intimidad y confort rodeados por la frondosidad del bosque nativo.',
-            path: '/habitaciones/standard',
-            image: '/images/habitacionStandard.png',
           },
           {
             id: 'superior',
             title: 'Superior',
             description:
               'Espacios amplios con detalles de madera noble y vistas despejadas a las cumbres de Aysén.',
-            path: '/habitaciones/superior',
-            image: '/images/habitacionSuperior.png',
           },
           {
             id: 'junior-suite',
             title: 'Junior Suite',
             description:
               'Amplitud de diseño, chimenea privada a leña y ventanales panorámicos al valle de Coyhaique.',
-            path: '/habitaciones/junior-suite',
-            image: '/images/habitacionJuniorSuite.png',
           },
           {
             id: 'apartment',
             title: 'Apartment',
             description:
               'Residencia privada de 130 m² con 3 dormitorios independientes, cocina equipada y chimenea.',
-            path: '/habitaciones/apartment',
-            image: '/images/habitacionApartment.png',
           },
         ],
       },
@@ -116,10 +102,10 @@ export const translations = {
         cta: 'Planificar mi estancia',
       },
       experiences: {
-        wellness: {
-          eyebrow: 'BIENESTAR Y TINAJAS',
-          title: 'La pausa también es un viaje',
-          text: 'El contraste perfecto entre el calor del agua y el aire puro de la montaña. Un ritual al aire libre sumergido en el bosque nativo, diseñado para restaurar el cuerpo y la mente en absoluto silencio tras una jornada de exploración.',
+        salvaje: {
+          eyebrow: 'SALVAJE CORAZÓN',
+          title: 'Exploradores del territorio, no operadores de catálogo.',
+          text: 'Llevamos más de una década trazando rutas entre Puerto Montt y el Estrecho de Magallanes. Nacimos con la convicción de mostrar la Patagonia que no aparece en las guías masivas: aquella donde los caminos se desvanecen, el contacto con las familias gauchas es auténtico y el silencio austral sigue intacto.',
           cta: 'Ver experiencia',
         },
         gastronomy: {
@@ -188,20 +174,14 @@ export const translations = {
           {
             title: 'Refuge',
             text: 'The art of pausing and Patagonian silence.',
-            img: '/images/refugioHome.png',
-            link: '/habitaciones',
           },
           {
             title: 'Exploration',
             text: 'Immerse yourself in the wild vastness of Aysén.',
-            img: '/images/exploracionHome.png',
-            link: '/experiencias/salvaje-corazon',
           },
           {
             title: 'Gastronomy',
             text: 'Origin cuisine cooked slowly over fire with local flavors.',
-            img: '/images/gastronomiaHome.png',
-            link: '/gastronomia',
           },
         ],
       },
@@ -218,32 +198,24 @@ export const translations = {
             id: 'standard',
             title: 'Standard',
             description: 'Intimacy and comfort surrounded by lush native forest.',
-            path: '/habitaciones/standard',
-            image: '/images/habitacionStandard.png',
           },
           {
             id: 'superior',
             title: 'Superior',
             description:
               'Spacious interiors with fine wood details and open views of the peaks of Aysén.',
-            path: '/habitaciones/superior',
-            image: '/images/habitacionSuperior.png',
           },
           {
             id: 'junior-suite',
             title: 'Junior Suite',
             description:
               'Generous design, private wood-burning fireplace, and panoramic windows overlooking the Coyhaique Valley.',
-            path: '/habitaciones/junior-suite',
-            image: '/images/habitacionJuniorSuite.png',
           },
           {
             id: 'apartment',
             title: 'Apartment',
             description:
               'Private 130 m² residence with 3 independent bedrooms, equipped kitchen, and fireplace.',
-            path: '/habitaciones/apartment',
-            image: '/images/habitacionApartment.png',
           },
         ],
       },
@@ -253,10 +225,10 @@ export const translations = {
         cta: 'Plan my stay',
       },
       experiences: {
-        wellness: {
-          eyebrow: 'WELLNESS & HOT TUBS',
-          title: 'Pausing is also a journey',
-          text: 'The perfect contrast between warm water and crisp mountain air. An outdoor ritual surrounded by native forest, designed to restore body and mind in absolute silence after a day of exploration.',
+        salvaje: {
+          eyebrow: 'SALVAJE CORAZÓN',
+          title: 'Explorers of the territory, not catalog operators.',
+          text: 'We have spent more than a decade charting routes between Puerto Montt and the Strait of Magellan. We were born with the conviction of showing the Patagonia that does not appear in mass-market guides: where roads fade away, contact with gaucho families is authentic, and the southern silence remains intact.',
           cta: 'View experience',
         },
         gastronomy: {
@@ -325,20 +297,14 @@ export const translations = {
           {
             title: 'Refúgio',
             text: 'A arte da pausa e o silêncio patagônico.',
-            img: '/images/refugioHome.png',
-            link: '/habitaciones',
           },
           {
             title: 'Exploração',
             text: 'Mergulhe na imensidão selvagem de Aysén.',
-            img: '/images/exploracionHome.png',
-            link: '/experiencias/salvaje-corazon',
           },
           {
             title: 'Gastronomia',
             text: 'Cozinha de origem em fogo lento e sabor local.',
-            img: '/images/gastronomiaHome.png',
-            link: '/gastronomia',
           },
         ],
       },
@@ -355,32 +321,24 @@ export const translations = {
             id: 'standard',
             title: 'Standard',
             description: 'Intimidade e conforto cercados pela exuberância da mata nativa.',
-            path: '/habitaciones/standard',
-            image: '/images/habitacionStandard.png',
           },
           {
             id: 'superior',
             title: 'Superior',
             description:
               'Espaços amplos com detalhes em madeira nobre e vistas abertas para os picos de Aysén.',
-            path: '/habitaciones/superior',
-            image: '/images/habitacionSuperior.png',
           },
           {
             id: 'junior-suite',
             title: 'Junior Suite',
             description:
               'Amplitude de design, lareira privada a lenha e janelões panorâmicos para o vale de Coyhaique.',
-            path: '/habitaciones/junior-suite',
-            image: '/images/habitacionJuniorSuite.png',
           },
           {
             id: 'apartment',
             title: 'Apartment',
             description:
               'Residência privada de 130 m² com 3 dormitórios independentes, cozinha equipada e lareira.',
-            path: '/habitaciones/apartment',
-            image: '/images/habitacionApartment.png',
           },
         ],
       },
@@ -390,10 +348,10 @@ export const translations = {
         cta: 'Planejar minha estadia',
       },
       experiences: {
-        wellness: {
-          eyebrow: 'BEM-ESTAR E OFURÔS',
-          title: 'A pausa também é uma viagem',
-          text: 'O contraste perfeito entre o calor da água e o ar puro da montanha. Um ritual ao ar livre imerso na mata nativa, criado para restaurar corpo e mente em silêncio absoluto após um dia de exploração.',
+        salvaje: {
+          eyebrow: 'SALVAJE CORAZÓN',
+          title: 'Exploradores do território, não operadores de catálogo.',
+          text: 'Há mais de uma década traçamos rotas entre Puerto Montt e o Estreito de Magalhães. Nascemos com a convicção de mostrar a Patagônia que não aparece nos guias de massa: onde os caminhos desaparecem, o contato com as famílias gaúchas é autêntico e o silêncio austral permanece intacto.',
           cta: 'Ver experiência',
         },
         gastronomy: {

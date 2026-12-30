@@ -1,13 +1,15 @@
 import { translations } from '../../i18n/translations';
+import { siteMedia } from '../../config/siteMedia';
 
 export function LocationMap({ lang = 'ES' }) {
   const t = translations[lang]?.home?.locationMap || translations.ES.home.locationMap;
+  const media = siteMedia.home.locationMap;
 
   return (
     <section className="w-full bg-[#F9F8F5]">
       <div className="relative w-full h-[420px] sm:h-[500px] lg:h-[600px] overflow-hidden">
         <img
-          src="/images/ubicacionHome.png"
+          src={media.image}
           alt="Ubicación Patagonia House"
           className="w-full h-full object-cover"
         />

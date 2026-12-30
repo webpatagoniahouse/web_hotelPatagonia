@@ -1,7 +1,9 @@
 import { translations } from '../../i18n/translations';
+import { siteMedia } from '../../config/siteMedia';
 
 export function Ecosystem({ lang = 'ES', navigate }) {
   const t = translations[lang]?.home?.ecosystem || translations.ES.home.ecosystem;
+  const mediaCards = siteMedia.home.ecosystem;
 
   const handleCardClick = (e, link) => {
     e.preventDefault();
@@ -10,10 +12,6 @@ export function Ecosystem({ lang = 'ES', navigate }) {
     } else {
       window.location.href = link;
     }
-  };
-
-  const handleImgError = (e, link) => {
-  // sin redirección automática a exploracionHome.png
   };
 
   return (
@@ -29,31 +27,33 @@ export function Ecosystem({ lang = 'ES', navigate }) {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {t.cards.map((card, idx) => (
-            <a
-              key={idx}
-              href={card.link}
-              onClick={(e) => handleCardClick(e, card.link)}
-              className="relative aspect-[3/4] overflow-hidden group block cursor-pointer"
-            >
-              <img
-                src={card.img}
-                alt={card.title}
-                onError={(e) => handleImgError(e, card.link)}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none"></div>
+          {t.cards.map((card, idx) => {
+            const media = mediaCards[idx] || {};
+            return (
+              <a
+                key={media.id || idx}
+                href={media.link}
+                onClick={(e) => handleCardClick(e, media.link)}
+                className="relative aspect-[3/4] overflow-hidden group block cursor-pointer"
+              >
+                <img
+                  src={media.img}
+                  alt={card.title}
+                  className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent pointer-events-none" />
 
-              <div className="absolute bottom-6 left-6 right-6 text-white z-10">
-                <h3 className="font-serif text-2xl font-normal mb-1">
-                  {card.title}
-                </h3>
-                <p className="font-sans text-xs sm:text-sm text-white/80 leading-relaxed font-light">
-                  {card.text}
-                </p>
-              </div>
-            </a>
-          ))}
+                <div className="absolute bottom-6 left-6 right-6 text-white z-10">
+                  <h3 className="font-serif text-2xl font-normal mb-1">
+                    {card.title}
+                  </h3>
+                  <p className="font-sans text-xs sm:text-sm text-white/80 leading-relaxed font-light">
+                    {card.text}
+                  </p>
+                </div>
+              </a>
+            );
+          })}
         </div>
       </div>
     </section>

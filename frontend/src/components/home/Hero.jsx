@@ -1,7 +1,9 @@
 import { translations } from '../../i18n/translations';
+import { siteMedia } from '../../config/siteMedia';
 
 export function Hero({ lang = 'ES' }) {
   const t = translations[lang]?.home?.hero || translations.ES.home.hero;
+  const media = siteMedia.home.hero;
 
   return (
     <section className="relative w-full min-h-screen flex flex-col justify-end pt-32 pb-16 bg-[#2C3E35] overflow-hidden">
@@ -10,10 +12,10 @@ export function Hero({ lang = 'ES' }) {
         loop
         muted
         playsInline
-        poster="/images/refugioHome.png"
+        poster={media.poster}
         className="absolute inset-0 w-full h-full object-cover z-0"
       >
-        <source src="/videos/videohero.mp4" type="video/mp4" />
+        <source src={media.video} type="video/mp4" />
       </video>
 
       <div className="absolute inset-0 bg-black/40 z-10 pointer-events-none" />

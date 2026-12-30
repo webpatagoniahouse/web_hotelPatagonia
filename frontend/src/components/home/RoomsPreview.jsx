@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { translations } from '../../i18n/translations';
+import { siteMedia } from '../../config/siteMedia';
 
 export function RoomsPreview({ lang = 'ES', navigate }) {
   const t = translations[lang]?.home?.roomsPreview || translations.ES.home.roomsPreview;
@@ -22,6 +23,7 @@ export function RoomsPreview({ lang = 'ES', navigate }) {
   };
 
   const currentSlide = roomSlides[currentIndex];
+  const currentMedia = siteMedia.home.roomsPreview[currentSlide.id] || {};
 
   const handleNavigate = (path) => {
     if (navigate) navigate(path);
@@ -52,7 +54,7 @@ export function RoomsPreview({ lang = 'ES', navigate }) {
 
       <div className="relative w-full h-[420px] sm:h-[520px] lg:h-[600px] overflow-hidden bg-[#EFECE6] shadow-sm group">
         <img
-          src={currentSlide.image}
+          src={currentMedia.image}
           onError={handleImgError}
           alt={currentSlide.title}
           className="w-full h-full object-cover transition-transform duration-700 ease-in-out"
@@ -67,7 +69,7 @@ export function RoomsPreview({ lang = 'ES', navigate }) {
           </p>
           <div>
             <button
-              onClick={() => handleNavigate(currentSlide.path)}
+              onClick={() => handleNavigate(currentMedia.path)}
               className="font-sans text-xs uppercase tracking-wider underline underline-offset-4 hover:text-[#C88E4B] transition-colors cursor-pointer"
             >
               {t.cta}
