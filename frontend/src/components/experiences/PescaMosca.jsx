@@ -25,8 +25,7 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
     telefono: '',
     programa: '',
     pescadores: '',
-    fechaInicio: '',
-    fechaFin: '',
+    fecha: '',
     notas: '',
   });
   const [sending, setSending] = useState(false);
@@ -38,10 +37,6 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
     setStatus(null);
 
     const formatFecha = (iso) => (iso ? iso.split('-').reverse().join('/') : '');
-    const fechasRango =
-      formData.fechaInicio && formData.fechaFin
-        ? `${formatFecha(formData.fechaInicio)} al ${formatFecha(formData.fechaFin)}`
-        : formatFecha(formData.fechaInicio);
 
     try {
       const res = await fetch('/api/enviar-reserva', {
@@ -55,7 +50,7 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
           telefono: formData.telefono,
           programa: formData.programa,
           pescadores: formData.pescadores,
-          fechas: fechasRango,
+          fechas: formatFecha(formData.fecha),
           notas: formData.notas,
         }),
       });
@@ -76,8 +71,7 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
         telefono: '',
         programa: '',
         pescadores: '',
-        fechaInicio: '',
-        fechaFin: '',
+        fecha: '',
         notas: '',
       });
     } catch (err) {
@@ -463,15 +457,18 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
           </div>
         </section>
 
+        {/* Formulario de reserva */}
         <section id="reserva-pesca" className="py-16 md:py-24 bg-[#F9F8F5]">
           <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
-              <div className="flex flex-col justify-center pt-4">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+              <div className="flex flex-col justify-center">
                 <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-[#8C8377] font-medium block mb-3">
                   TU PRÓXIMA GRAN HISTORIA EMPIEZA AQUÍ
                 </span>
                 <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-4">
-                  Diseña tu expedición de pesca
+                  Diseña tu expedición
+                  <br />
+                  de pesca
                 </h2>
                 <p className="font-sans text-[#28211A]/80 text-sm sm:text-base leading-relaxed max-w-md font-light">
                   Cuéntanos tus fechas tentativas y qué estilo de pesca buscas.
@@ -480,75 +477,75 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
                 </p>
               </div>
 
-              <div className="bg-[#EFECE6] p-6 sm:p-8 border border-[#2C3E35]/10 shadow-sm">
-                <form onSubmit={handleSubmit} className="flex flex-col gap-4">
+              <div className="bg-[#EFECE6] p-7 sm:p-9">
+                <form onSubmit={handleSubmit} className="flex flex-col gap-5">
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        {t.name}
+                      <label className="block font-sans text-xs font-semibold text-[#5C5346] mb-1.5">
+                        Nombre*
                       </label>
                       <input
                         type="text"
                         required
                         value={formData.nombre}
                         onChange={(e) => setFormData({ ...formData, nombre: e.target.value })}
-                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
+                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        {t.lastName}
+                      <label className="block font-sans text-xs font-semibold text-[#5C5346] mb-1.5">
+                        Apellido*
                       </label>
                       <input
                         type="text"
                         required
                         value={formData.apellido}
                         onChange={(e) => setFormData({ ...formData, apellido: e.target.value })}
-                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
+                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        {t.email}
+                      <label className="block font-sans text-xs font-semibold text-[#5C5346] mb-1.5">
+                        Email*
                       </label>
                       <input
                         type="email"
                         required
                         value={formData.email}
                         onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
+                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
                       />
                     </div>
 
                     <div>
-                      <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        {t.phone}
+                      <label className="block font-sans text-xs font-semibold text-[#5C5346] mb-1.5">
+                        Número de Teléfono*
                       </label>
                       <input
                         type="tel"
                         required
                         value={formData.telefono}
                         onChange={(e) => setFormData({ ...formData, telefono: e.target.value })}
-                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
+                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        {t.program}
+                      <label className="block font-sans text-xs font-semibold text-[#5C5346] mb-1.5">
+                        Programa de interés
                       </label>
                       <select
                         value={formData.programa}
                         onChange={(e) => setFormData({ ...formData, programa: e.target.value })}
-                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
+                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
                       >
-                        <option value="">{t.programPlaceholder}</option>
+                        <option value=""></option>
                         <option value="mini-adventure">Mini Adventure (2 días / 3 noches)</option>
                         <option value="extended-explorer">Extended Explorer (4 días / 5 noches)</option>
                         <option value="recommended-program">Recommended Program (6 días / 7 noches)</option>
@@ -557,65 +554,43 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
                     </div>
 
                     <div>
-                      <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        {t.anglers}
+                      <label className="block font-sans text-xs font-semibold text-[#5C5346] mb-1.5">
+                        N° de pescadores
                       </label>
                       <input
                         type="number"
                         min="1"
                         max="12"
-                        placeholder="2"
                         value={formData.pescadores}
                         onChange={(e) => setFormData({ ...formData, pescadores: e.target.value })}
-                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
+                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
                       />
                     </div>
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
-                      <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        {t.dates}
+                      <label className="block font-sans text-xs font-semibold text-[#5C5346] mb-1.5">
+                        Fechas tentativas*
                       </label>
-                      <div className="grid grid-cols-2 gap-2">
-                        <input
-                          type="date"
-                          required
-                          aria-label={t.startDateAria}
-                          value={formData.fechaInicio}
-                          onChange={(e) =>
-                            setFormData({
-                              ...formData,
-                              fechaInicio: e.target.value,
-                              fechaFin:
-                                formData.fechaFin && formData.fechaFin < e.target.value
-                                  ? ''
-                                  : formData.fechaFin,
-                            })
-                          }
-                          className="w-full bg-white border border-[#2C3E35]/15 px-2.5 py-2 font-sans text-xs sm:text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
-                        />
-                        <input
-                          type="date"
-                          required
-                          aria-label={t.endDateAria}
-                          min={formData.fechaInicio || undefined}
-                          value={formData.fechaFin}
-                          onChange={(e) => setFormData({ ...formData, fechaFin: e.target.value })}
-                          className="w-full bg-white border border-[#2C3E35]/15 px-2.5 py-2 font-sans text-xs sm:text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
-                        />
-                      </div>
+                      <input
+                        type="date"
+                        required
+                        value={formData.fecha}
+                        onChange={(e) => setFormData({ ...formData, fecha: e.target.value })}
+                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
+                      />
                     </div>
 
                     <div>
-                      <label className="block font-sans text-xs font-medium text-[#8C8377] uppercase tracking-wider mb-1">
-                        {t.notes}
+                      <label className="block font-sans text-xs font-semibold text-[#5C5346] mb-1.5">
+                        Notas o requerimientos
                       </label>
                       <input
                         type="text"
                         value={formData.notas}
                         onChange={(e) => setFormData({ ...formData, notas: e.target.value })}
-                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
+                        className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2.5 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
                       />
                     </div>
                   </div>
@@ -635,9 +610,9 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
                   <button
                     type="submit"
                     disabled={sending}
-                    className="w-full bg-[#2C3E35] text-white font-sans text-xs uppercase tracking-widest font-semibold py-3.5 hover:bg-[#1f2d26] transition-colors mt-3 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                    className="w-full bg-[#2C3E35] text-white font-sans text-xs sm:text-sm font-semibold py-3 hover:bg-[#1f2d26] transition-colors mt-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    {sending ? t.sending : t.submit}
+                    {sending ? t.sending : 'Solicitar propuesta de expedición'}
                   </button>
                 </form>
               </div>
