@@ -92,8 +92,8 @@ export function Borek({ lang = 'ES', setLang = () => {}, navigate }) {
     <div className="min-h-screen bg-[#F9F8F5] text-[#28211A] overflow-x-hidden font-sans">
       <Navbar lang={lang} setLang={setLang} darkText={true} navigate={navigate} />
 
-      <main className="pt-28 md:pt-36">
-        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pt-4 pb-2">
+      <main className="pt-20 md:pt-24">
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pt-2 pb-1">
           <p className="font-sans text-xs md:text-sm text-[#8C8377] font-medium tracking-wide flex items-center gap-1.5">
             <button
               onClick={goHome}
@@ -106,7 +106,7 @@ export function Borek({ lang = 'ES', setLang = () => {}, navigate }) {
           </p>
         </section>
 
-        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-8 md:py-14">
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pt-3 pb-10 md:pt-4 md:pb-12">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
             <div className="lg:col-span-5 flex flex-col justify-center pr-0 lg:pr-4">
               <span className="font-sans text-xs uppercase tracking-[0.2em] text-[#8C8377] font-medium block mb-3">
@@ -132,7 +132,7 @@ export function Borek({ lang = 'ES', setLang = () => {}, navigate }) {
               </div>
             </div>
 
-            <div className="lg:col-span-7 grid grid-cols-2 gap-4 h-[380px] sm:h-[480px] lg:h-[540px]">
+            <div className="lg:col-span-7 grid grid-cols-2 gap-4 h-[380px] sm:h-[460px] lg:h-[calc(100vh-190px)] lg:min-h-[460px] lg:max-h-[540px]">
               <div className="w-full h-full overflow-hidden bg-[#EFECE6] shadow-sm relative">
                 <video
                   ref={video1Ref}
