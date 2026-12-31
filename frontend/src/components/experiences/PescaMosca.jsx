@@ -170,10 +170,10 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
       <main>
         <section className="relative w-full min-h-[85vh] flex flex-col justify-end pt-32 pb-16 bg-[#2C3E35] overflow-hidden">
           <img
-            src="/images/pescaMosca/ecosistemaTrucha.png"
+            src="/images/pescaMosca/fondo_tours.png"
             onError={handleImgError}
             alt={t.heroAlt}
-            className="absolute inset-0 w-full h-full object-cover z-0 opacity-80"
+            className="absolute inset-0 w-full h-full object-cover z-0"
           />
 
           <video
@@ -182,8 +182,8 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
             loop
             muted
             playsInline
-            poster="/images/pescaMosca/ecosistemaTrucha.png"
-            className="absolute inset-0 w-full h-full object-cover z-0 opacity-90"
+            poster="/images/pescaMosca/fondo_tours.png"
+            className="absolute inset-0 w-full h-full object-cover z-[1]"
           >
             <source src="/images/pescaMosca/pescaVideo.mp4" type="video/mp4" />
           </video>
