@@ -2,49 +2,13 @@ import { Navbar } from '../layout/Navbar';
 import { Footer } from '../layout/Footer';
 import { lodgeAndRoomsTranslations } from '../../i18n/lodgeAndRoomsTranslations';
 
-const pillarIcons = {
-  entorno: (
-    <svg className="w-12 h-12 sm:w-14 sm:h-14 text-[#C88E4B]" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21 10C15 18 11 24 11 30a10 10 0 0 0 20 0c0-6-4-12-10-20Z" />
-      <path d="M31 15c3.5 5 6 9 6 13.5a6.5 6.5 0 0 1-6.5 6.5c-1.5 0-2.9-.5-4-1.3" />
-    </svg>
-  ),
-  energia: (
-    <svg className="w-12 h-12 sm:w-14 sm:h-14 text-[#C88E4B]" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M18 32c-2.5-2.2-5-6-5-10.5a11 11 0 1 1 22 0c0 4.5-2.5 8.3-5 10.5v4H18v-4Z" />
-      <path d="M19 40h10" />
-      <path d="M21 43h6" />
-      <path d="M25.5 14l-5 8h4.5l-2 7 5.5-8.5H24l1.5-6.5Z" />
-    </svg>
-  ),
-  comunidad: (
-    <svg className="w-12 h-12 sm:w-14 sm:h-14 text-[#C88E4B]" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M21.5 17.5a3.5 3.5 0 0 0-5 0l-.5.5-.5-.5a3.5 3.5 0 0 0-5 5L16 28l5.5-5.5a3.5 3.5 0 0 0 0-5Z" />
-      <path d="M10 34l6-4h9c2 0 3.5 1.2 3.5 2.8S27 35.5 25 35.5h-5" />
-      <path d="M25 35.5l10.5-6.5a2.5 2.5 0 0 1 2.7 4.2L26 41c-2.5 1.5-5.5 1.8-8.5 1L10 39.5" />
-    </svg>
-  ),
-  naturaleza: (
-    <svg className="w-12 h-12 sm:w-14 sm:h-14 text-[#C88E4B]" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M24 8l-9 9h4.5L13 25h5l-6 9h24l-6-9h5l-6.5-8H33l-9-9Z" />
-      <path d="M24 34v8" />
-    </svg>
-  ),
-  construccion: (
-    <svg className="w-12 h-12 sm:w-14 sm:h-14 text-[#C88E4B]" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M24 8L9 19l15 11 15-11L24 8Z" />
-      <path d="M16.5 13.5l15 11" />
-      <path d="M31.5 13.5l-15 11" />
-      <path d="M9 26l15 11 15-11" />
-      <path d="M9 32l15 11 15-11" />
-    </svg>
-  ),
-  limpieza: (
-    <svg className="w-12 h-12 sm:w-14 sm:h-14 text-[#C88E4B]" viewBox="0 0 48 48" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M10 15l4 23h20l4-23" />
-      <path d="M11 22c2 0 2-2 4-2s2 2 4 2 2-2 4-2 2 2 4 2 2-2 4-2 2 2 4 2" />
-    </svg>
-  ),
+const pillarIconPaths = {
+  entorno: '/images/logge/icono_agua.svg',
+  energia: '/images/logge/icono_energia.svg',
+  comunidad: '/images/logge/icono_handmade.svg',
+  naturaleza: '/images/logge/icono_natura.svg',
+  construccion: '/images/logge/icono_materiales.svg',
+  limpieza: '/images/logge/icono_lavandera.svg',
 };
 
 export function ElLodge({ lang = 'ES', setLang = () => {}, navigate }) {
@@ -128,15 +92,13 @@ export function ElLodge({ lang = 'ES', setLang = () => {}, navigate }) {
                 key={pillar.id}
                 className="flex flex-col items-center text-center px-2"
               >
-                <div className="mb-4 flex items-center justify-center">
-                  {pillarIcons[pillar.id] || (
-                    <img
-                      src={pillar.icon}
-                      onError={handleImgError}
-                      alt={pillar.title}
-                      className="w-14 h-14 object-contain"
-                    />
-                  )}
+                <div className="w-14 h-14 sm:w-16 sm:h-16 mb-4 flex items-center justify-center">
+                  <img
+                    src={pillarIconPaths[pillar.id] || pillar.icon}
+                    onError={handleImgError}
+                    alt={pillar.title}
+                    className="w-full h-full object-contain"
+                  />
                 </div>
                 <h2 className="font-sans text-base sm:text-[18px] text-[#28211A] font-normal mb-2.5">
                   {pillar.title}
