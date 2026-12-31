@@ -25,7 +25,7 @@ export function Home({ lang = 'ES', setLang, navigate }) {
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Contactar por WhatsApp"
-        className="fixed bottom-6 right-6 z-40 w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-lg hover:scale-105 hover:shadow-xl transition-all duration-300 flex items-center justify-center"
+        className="fixed bottom-6 right-6 z-40 w-14 h-14 sm:w-14 sm:h-14 rounded-full shadow-lg hover:scale-105 hover:shadow-xl transition-all duration-300 flex items-center justify-center"
       >
         <img
           src="/images/boton-wsp.svg"
