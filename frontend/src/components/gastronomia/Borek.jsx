@@ -18,7 +18,6 @@ export function Borek({ lang = 'ES', setLang = () => {}, navigate }) {
     '/images/borek/galeria5.png',
     '/images/borek/galeria6.png',
     '/images/borek/galeria7.png',
-    '/images/borek/galeria8.png',
   ];
 
   const [currentGalleryIndex, setCurrentGalleryIndex] = useState(0);
