@@ -82,9 +82,34 @@ export function Footer({ lang = 'ES' }) {
             </a>
             <p>{t.emergencies}: +56933617995</p>
             <p>{t.reception}: +56672211488</p>
-            <p className="text-white/50 text-[11px] mt-2">
-              {t.socialPending}
-            </p>
+            <div className="mt-3">
+              <span className="text-white/50 text-[11px] block mb-1">RRSS</span>
+              <a
+                href="https://www.instagram.com/hotelpatagoniahousecl/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors w-fit group"
+              >
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.75"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="w-4 h-4 shrink-0 group-hover:scale-105 transition-transform"
+                  aria-hidden="true"
+                >
+                  <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
+                  <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                  <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
+                </svg>
+                <span className="underline underline-offset-4 decoration-white/30">
+                  Instagram
+                </span>
+              </a>
+            </div>
           </div>
 
           <div className="md:col-span-3 flex flex-col gap-2 font-sans text-xs text-white/80">
