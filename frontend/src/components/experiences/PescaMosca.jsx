@@ -110,6 +110,40 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
     }
   };
 
+  const fishingModalities = [
+    {
+      img: '/images/pescaMosca/arroyos.jpg',
+      alt: 'Arroyos de Montaña',
+      title: 'Arroyos de Montaña',
+      subtitle: '(Small Stream Fishing)',
+      text: (
+        <>
+          Pesca técnica a pez visto (<em>sight-fishing</em>) y presentaciones
+          delicadas con mosca seca en <em>spring creeks</em> cristalinos.
+        </>
+      ),
+    },
+    {
+      img: '/images/pescaMosca/flotadas.jpg',
+      alt: 'Flotadas en río patagónico',
+      title: 'Flotadas',
+      subtitle: '(Float Trips)',
+      text: (
+        <>
+          Jornadas en <em>drift boat</em> recorriendo ríos medianos y caudalosos
+          con paisajes cordilleranos ininterrumpidos.
+        </>
+      ),
+    },
+    {
+      img: '/images/pescaMosca/lagos.jpg',
+      alt: 'Pesca en lagos y lagunas',
+      title: 'Lagos y Lagunas',
+      subtitle: '(Stillwater)',
+      text: 'Pesca en aguas calmas y profundas en busca de grandes truchas residentes.',
+    },
+  ];
+
   return (
     <div className="min-h-screen bg-[#F9F8F5] text-[#28211A] overflow-x-hidden font-sans">
       <Navbar lang={lang} setLang={setLang} darkText={false} navigate={navigate} />
@@ -130,7 +164,7 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
             muted
             playsInline
             poster="/images/pescaMosca/ecosistemaTrucha.png"
-            className="absolute inset-0 w-full h-full object-cover z-0"
+            className="absolute inset-0 w-full h-full object-cover z-0 opacity-90"
           >
             <source src="/images/pescaMosca/pescaVideo.mp4" type="video/mp4" />
           </video>
@@ -163,56 +197,116 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
           </div>
         </section>
 
-        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-14 md:py-20">
+        {/* Sección 3: Imagen izquierda / Texto derecha */}
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-14 lg:py-[56px]">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
-            <div className="w-full h-[360px] sm:h-[440px] lg:h-[480px] overflow-hidden bg-[#EFECE6] shadow-sm">
+            <div className="w-full h-[340px] sm:h-[400px] lg:h-[420px] overflow-hidden bg-[#EFECE6]">
               <img
-                src="/images/pescaMosca/ecosistemaTrucha.png"
+                src="/images/pescaMosca/expedicion.jpg"
                 onError={handleImgError}
-                alt={t.territoryImgAlt}
+                alt="Río patagónico desde el aire"
                 className="w-full h-full object-cover"
               />
             </div>
 
             <div className="flex flex-col justify-center">
               <span className="font-sans text-xs uppercase tracking-[0.2em] text-[#8C8377] font-medium block mb-3">
-                {t.territoryEyebrow}
+                SOBRE NUESTROS GUÍAS
               </span>
               <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl font-normal leading-tight mb-5">
-                {t.territoryTitle}
+                Excelencia y conocimiento profundo del territorio
               </h2>
               <p className="font-sans text-[#28211A]/80 text-sm sm:text-base leading-relaxed font-light mb-8">
-                {t.territoryText}
+                Fundado en Coyhaique por Guillermo Cifuentes y su familia, Fat Trout
+                Outfitters nace de la pasión por la pesca con mosca y el respeto
+                irrestricto por la naturaleza intacta de la Patagonia chilena. Con más de
+                15 años guiando a pescadores de todo el mundo, cada programa se
+                construye a la medida de tus expectativas, nivel de experiencia y estilo
+                de lance.
               </p>
               <div>
                 <button
                   onClick={scrollToForm}
-                  className="bg-[#2C3E35] text-white font-sans text-xs sm:text-sm tracking-wider uppercase px-7 py-3.5 hover:bg-[#1f2d26] transition-colors cursor-pointer"
+                  className="bg-[#2C3E35] text-white font-sans text-xs sm:text-sm tracking-wide px-7 py-3.5 hover:bg-[#1f2d26] transition-colors cursor-pointer"
                 >
-                  {t.territoryCta}
+                  Diseñar expedición de pesca
                 </button>
               </div>
             </div>
           </div>
         </section>
 
-        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pb-16 md:pb-24">
+        {/* Sección 4: Texto izquierda / Imagen derecha */}
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-14 lg:py-[100px]">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-16 items-center">
+            <div className="flex flex-col justify-center order-2 lg:order-1">
+              <span className="font-sans text-xs uppercase tracking-[0.2em] text-[#8C8377] font-medium block mb-3">
+                EL TERRITORIO &amp; LAS AGUAS
+              </span>
+              <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl font-normal leading-tight mb-5">
+                Cada día en el agua
+                <br />
+                es distinto
+              </h2>
+              <p className="font-sans text-[#28211A]/80 text-sm sm:text-base leading-relaxed font-light max-w-md">
+                Moldeado por el clima, la luz y el ritmo propio de la Patagonia, nuestro
+                territorio ofrece uno de los entornos de trucha marrón (<em>Brown Trout</em>) y
+                arcoíris (<em>Rainbow Trout</em>) salvajes más diversos del mundo.
+              </p>
+            </div>
+
+            <div className="w-full h-[340px] sm:h-[400px] lg:h-[420px] overflow-hidden bg-[#EFECE6] order-1 lg:order-2">
+              <img
+                src="/images/pescaMosca/territorio.jpg"
+                onError={handleImgError}
+                alt="Bosque otoñal en la Patagonia"
+                className="w-full h-full object-cover"
+              />
+            </div>
+          </div>
+        </section>
+
+        {/* Franja de 3 destacados */}
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-8 lg:pb-[100px]">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-16 text-center md:text-left">
+            <p className="font-sans text-[#B89056] text-base sm:text-lg leading-snug font-light">
+              <strong className="font-semibold">15+ años</strong> guiando en
+              <br />
+              aguas de la Patagonia
+            </p>
+            <p className="font-sans text-[#B89056] text-base sm:text-lg leading-snug font-light">
+              <strong className="font-semibold">Máx. 2</strong> pescadores por
+              <br />
+              guía profesional local
+            </p>
+            <p className="font-sans text-[#B89056] text-base sm:text-lg leading-snug font-light">
+              <strong className="font-semibold">Acceso exclusivo</strong> a ríos,
+              <br />
+              arroyos y lagunas de Aysén
+            </p>
+          </div>
+        </section>
+
+        {/* 3 tarjetas con imágenes verticales y descripciones */}
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-[82px] pb-16 md:pb-24">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10">
-            {t.features.map((feat, idx) => (
+            {fishingModalities.map((item, idx) => (
               <div key={idx} className="flex flex-col">
-                <div className="w-full h-[260px] sm:h-[300px] overflow-hidden bg-[#EFECE6] mb-5">
+                <div className="w-full aspect-[4/5] overflow-hidden bg-[#EFECE6] mb-5">
                   <img
-                    src={feat.img}
+                    src={item.img}
                     onError={handleImgError}
-                    alt={feat.alt}
+                    alt={item.alt}
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <h3 className="font-sans text-[#2C3E35] text-xl font-normal mb-3">
-                  {feat.title}
+                <h3 className="font-sans text-[#28211A] text-xl font-normal leading-snug mb-3">
+                  {item.title}
+                  <br />
+                  <span className="italic">{item.subtitle}</span>
                 </h3>
-                <p className="font-sans text-[#28211A]/75 text-xs sm:text-sm leading-relaxed font-light">
-                  {feat.text}
+                <p className="font-sans text-[#28211A]/80 text-xs sm:text-sm leading-relaxed font-light">
+                  {item.text}
                 </p>
               </div>
             ))}
