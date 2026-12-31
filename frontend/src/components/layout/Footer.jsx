@@ -3,6 +3,15 @@ import { translations } from '../../i18n/translations';
 export function Footer({ lang = 'ES' }) {
   const t = translations[lang]?.footer || translations.ES.footer;
 
+  const handleLogoError = (e) => {
+    const src = e.currentTarget.src;
+    if (src.endsWith('.png')) {
+      e.currentTarget.src = src.replace('.png', '.svg');
+    } else if (src.endsWith('.svg')) {
+      e.currentTarget.src = src.replace('.svg', '.jpg');
+    }
+  };
+
   return (
     <footer className="bg-[#212F2B] text-white py-[64px] px-6 md:px-12 lg:px-[80px]">
       <div className="max-w-[1440px] mx-auto space-y-[32px]">
@@ -50,8 +59,8 @@ export function Footer({ lang = 'ES' }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 pt-2">
-          <div className="flex flex-col items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-8 pt-2 items-start">
+          <div className="md:col-span-4 flex flex-col items-start">
             <h4 className="font-serif text-xl font-normal text-white">
               Patagonia House
             </h4>
@@ -63,7 +72,7 @@ export function Footer({ lang = 'ES' }) {
             </p>
           </div>
 
-          <div className="flex flex-col gap-1 font-sans text-xs text-white/80">
+          <div className="md:col-span-3 flex flex-col gap-1 font-sans text-xs text-white/80">
             <span className="text-white font-medium text-sm mb-1">{t.contactTitle}</span>
             <a
               href="mailto:recepcion@patagonia-house.com"
@@ -78,7 +87,7 @@ export function Footer({ lang = 'ES' }) {
             </p>
           </div>
 
-          <div className="flex flex-col gap-2 font-sans text-xs text-white/80">
+          <div className="md:col-span-3 flex flex-col gap-2 font-sans text-xs text-white/80">
             <a
               href="#cancelacion"
               className="hover:text-white transition-colors underline underline-offset-4 decoration-white/30 w-fit"
@@ -91,6 +100,15 @@ export function Footer({ lang = 'ES' }) {
             >
               {t.faq}
             </a>
+          </div>
+
+          <div className="md:col-span-2 flex justify-start md:justify-end items-center">
+            <img
+              src="/images/logo_chile_footer.png"
+              onError={handleLogoError}
+              alt="Marca Chile"
+              className="h-20 md:h-24 w-auto object-contain"
+            />
           </div>
         </div>
       </div>
