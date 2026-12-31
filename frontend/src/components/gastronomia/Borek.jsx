@@ -13,10 +13,10 @@ export function Borek({ lang = 'ES', setLang = () => {}, navigate }) {
   const galleryImages = [
     '/images/borek/galeria1.png',
     '/images/borek/galeria2.png',
+    '/images/borek/galeria6.png',
     '/images/borek/galeria3.png',
     '/images/borek/galeria4.png',
     '/images/borek/galeria5.png',
-    '/images/borek/galeria6.png',
     '/images/borek/galeria7.png',
   ];
 
@@ -74,6 +74,8 @@ export function Borek({ lang = 'ES', setLang = () => {}, navigate }) {
   }, [lightboxIndex]);
 
   const handleImgError = (e) => {
+    if (e.target.dataset.fallbackDone) return;
+    e.target.dataset.fallbackDone = 'true';
     if (e.target.src.endsWith('.png')) {
       e.target.src = e.target.src.replace('.png', '.jpg');
     } else if (e.target.src.endsWith('.jpg')) {
@@ -283,57 +285,32 @@ export function Borek({ lang = 'ES', setLang = () => {}, navigate }) {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 transition-all duration-500 ease-in-out">
-            <div
-              onClick={() => setLightboxIndex(currentGalleryIndex)}
-              className="group h-[380px] sm:h-[460px] bg-[#EFECE6] overflow-hidden shadow-sm cursor-pointer relative"
-            >
-              <img
-                src={galleryImages[currentGalleryIndex]}
-                onError={handleImgError}
-                alt={`${t.galleryAlt} ${currentGalleryIndex + 1}`}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span className="text-white text-xs uppercase tracking-widest bg-black/60 px-4 py-2 backdrop-blur-sm rounded-sm">
-                  {t.zoom}
-                </span>
-              </div>
-            </div>
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {[0, 1, 2].map((offset) => {
+              const imgIndex = (currentGalleryIndex + offset) % galleryImages.length;
+              const visibilityClass =
+                offset === 1 ? 'hidden md:block' : offset === 2 ? 'hidden lg:block' : '';
 
-            <div
-              onClick={() => setLightboxIndex((currentGalleryIndex + 1) % galleryImages.length)}
-              className="group hidden md:block h-[380px] sm:h-[460px] bg-[#EFECE6] overflow-hidden shadow-sm cursor-pointer relative"
-            >
-              <img
-                src={galleryImages[(currentGalleryIndex + 1) % galleryImages.length]}
-                onError={handleImgError}
-                alt={`${t.galleryAlt} ${(currentGalleryIndex + 2) % galleryImages.length}`}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span className="text-white text-xs uppercase tracking-widest bg-black/60 px-4 py-2 backdrop-blur-sm rounded-sm">
-                  {t.zoom}
-                </span>
-              </div>
-            </div>
-
-            <div
-              onClick={() => setLightboxIndex((currentGalleryIndex + 2) % galleryImages.length)}
-              className="group hidden lg:block h-[380px] sm:h-[460px] bg-[#EFECE6] overflow-hidden shadow-sm cursor-pointer relative"
-            >
-              <img
-                src={galleryImages[(currentGalleryIndex + 2) % galleryImages.length]}
-                onError={handleImgError}
-                alt={`${t.galleryAlt} ${(currentGalleryIndex + 3) % galleryImages.length}`}
-                className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-              />
-              <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
-                <span className="text-white text-xs uppercase tracking-widest bg-black/60 px-4 py-2 backdrop-blur-sm rounded-sm">
-                  {t.zoom}
-                </span>
-              </div>
-            </div>
+              return (
+                <div
+                  key={`${offset}-${imgIndex}`}
+                  onClick={() => setLightboxIndex(imgIndex)}
+                  className={`group ${visibilityClass} h-[380px] sm:h-[460px] bg-[#EFECE6] overflow-hidden shadow-sm cursor-pointer relative`}
+                >
+                  <img
+                    src={galleryImages[imgIndex]}
+                    onError={handleImgError}
+                    alt={`${t.galleryAlt} ${imgIndex + 1}`}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105 animate-fadeIn"
+                  />
+                  <div className="absolute inset-0 bg-black/25 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                    <span className="text-white text-xs uppercase tracking-widest bg-black/60 px-4 py-2 backdrop-blur-sm rounded-sm">
+                      {t.zoom}
+                    </span>
+                  </div>
+                </div>
+              );
+            })}
           </div>
         </section>
       </main>
@@ -366,6 +343,7 @@ export function Borek({ lang = 'ES', setLang = () => {}, navigate }) {
             onClick={(e) => e.stopPropagation()}
           >
             <img
+              key={lightboxIndex}
               src={galleryImages[lightboxIndex]}
               alt={`${t.galleryAlt} ${lightboxIndex + 1}`}
               onError={handleImgError}
