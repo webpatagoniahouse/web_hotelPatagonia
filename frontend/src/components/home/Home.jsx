@@ -5,7 +5,7 @@ import { Ecosystem } from './Ecosystem';
 import { RoomsPreview } from './RoomsPreview';
 import { CtaBanner } from './CtaBanner';
 import { Experiences } from './Experiences';
-import { Footer } from './Footer';
+import { Footer } from '../layout/Footer';
 
 export function Home({ lang = 'ES', setLang, navigate }) {
   return (
