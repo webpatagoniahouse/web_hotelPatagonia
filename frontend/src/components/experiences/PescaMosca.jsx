@@ -130,7 +130,7 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
             muted
             playsInline
             poster="/images/pescaMosca/ecosistemaTrucha.png"
-            className="absolute inset-0 w-full h-full object-cover z-0 opacity-90"
+            className="absolute inset-0 w-full h-full object-cover z-0"
           >
             <source src="/images/pescaMosca/pescaVideo.mp4" type="video/mp4" />
           </video>
