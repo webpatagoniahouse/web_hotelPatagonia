@@ -78,10 +78,13 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
   };
 
   const handleImgError = (e) => {
-    if (e.target.src.endsWith('.png')) {
-      e.target.src = e.target.src.replace('.png', '.jpg');
-    } else if (e.target.src.endsWith('.jpg')) {
-      e.target.src = e.target.src.replace('.jpg', '.png');
+    const src = e.target.src;
+    if (src.endsWith('.svg')) {
+      e.target.src = src.replace('.svg', '.png');
+    } else if (src.endsWith('.png')) {
+      e.target.src = src.replace('.png', '.jpg');
+    } else if (src.endsWith('.jpg')) {
+      e.target.src = src.replace('.jpg', '.png');
     }
   };
 
@@ -147,20 +150,23 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
           </div>
         </section>
 
-        <section className="max-w-[1020px] mx-auto px-6 md:px-12 py-8 md:py-12">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12 items-stretch">
+        <section className="max-w-[1060px] mx-auto px-6 md:px-12 py-10 md:py-12">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-16 lg:gap-24 items-stretch">
             {/* Programa 1 */}
             <div className="flex flex-col h-full w-full border border-[#C88E4B]/40 bg-[#F9F8F5] p-8 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
-              <div className="text-[#C88E4B] mb-5">
-                <svg className="w-9 h-9 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="1.2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 13h16l-1.5 6h-13L4 13zm3-3c0-1.5 1-2.5 1-4m4 4c0-1.5 1-2.5 1-4m4 4c0-1.5 1-2.5 1-4" />
-                </svg>
+              <div className="mb-5 flex items-center">
+                <img
+                  src="/images/bienestarTinajas/icono_tinajas.svg"
+                  onError={handleImgError}
+                  alt="Icono tinajas"
+                  className="w-10 h-10 object-contain"
+                />
               </div>
 
               <span className="font-sans text-[11px] uppercase tracking-widest text-[#8C8377] font-medium mb-2">
                 PROGRAMA 1 – ESTADÍA Y TINAJAS
               </span>
-              <h3 className="font-serif text-[#2C3E35] text-2xl sm:text-3xl font-normal leading-snug mb-6">
+              <h3 className="font-sans text-[#28211A] text-2xl sm:text-[26px] font-normal leading-snug mb-6">
                 Descanso, tinajas y sabores
               </h3>
 
@@ -201,16 +207,19 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
 
             {/* Programa 2 */}
             <div className="flex flex-col h-full w-full border border-[#C88E4B]/40 bg-[#F9F8F5] p-8 sm:p-10 shadow-sm hover:shadow-md transition-shadow">
-              <div className="text-[#C88E4B] mb-5">
-                <svg className="w-9 h-9 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="1.2">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M4 13h16l-1.5 6h-13L4 13zm3-3c0-1.5 1-2.5 1-4m4 4c0-1.5 1-2.5 1-4m4 4c0-1.5 1-2.5 1-4" />
-                </svg>
+              <div className="mb-5 flex items-center">
+                <img
+                  src="/images/bienestarTinajas/icono_tinajas.svg"
+                  onError={handleImgError}
+                  alt="Icono tinajas"
+                  className="w-10 h-10 object-contain"
+                />
               </div>
 
               <span className="font-sans text-[11px] uppercase tracking-widest text-[#8C8377] font-medium mb-2">
                 PROGRAMA 2 – TINAJAS Y GASTRONOMÍA
               </span>
-              <h3 className="font-serif text-[#2C3E35] text-2xl sm:text-3xl font-normal leading-snug mb-6">
+              <h3 className="font-sans text-[#28211A] text-2xl sm:text-[26px] font-normal leading-snug mb-6">
                 Tinajas y mesa patagónica
               </h3>
 
