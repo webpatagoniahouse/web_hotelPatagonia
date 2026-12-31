@@ -245,7 +245,7 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
 
       <main>
         {/* Hero */}
-        <section className="relative w-full min-h-[85vh] flex flex-col justify-end pt-32 pb-16 overflow-hidden">
+        <section className="relative w-full min-h-[85vh] flex flex-col justify-end pt-32 pb-10 md:pb-12 overflow-hidden">
           <img
             src="/images/salvajeCorazon/heroSalvaje.png"
             onError={handleImgError}
@@ -254,7 +254,7 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
           />
 
           <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-            <p className="font-sans text-xs md:text-sm text-white font-medium tracking-wide flex items-center gap-1.5 mb-6 drop-shadow-md">
+            <p className="font-sans text-xs md:text-sm text-white font-medium tracking-wide flex items-center gap-1.5 mb-4 drop-shadow-md">
               <button
                 onClick={goHome}
                 className="hover:text-white hover:underline cursor-pointer transition-colors"
@@ -267,11 +267,13 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
               <span className="text-[#AD9E7A]">{t.breadcrumbCurrent}</span>
             </p>
 
-            <div className="max-w-2xl text-left drop-shadow-lg">
-              <h1 className="font-serif text-white text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-4">
-                Salvaje Corazón: El pulso indómito de la Patagonia
+            <div className="max-w-md lg:max-w-lg text-left drop-shadow-lg">
+              <h1 className="font-serif text-white text-2xl sm:text-3xl lg:text-[34px] font-normal leading-tight mb-3">
+                Salvaje Corazón: El pulso
+                <br />
+                indómito de la Patagonia
               </h1>
-              <p className="font-sans text-white text-sm sm:text-base lg:text-lg leading-relaxed font-light mb-6">
+              <p className="font-sans text-white/90 text-sm sm:text-base leading-relaxed font-light">
                 Travesías privadas y expediciones de autor a tu propio ritmo por los
                 rincones más remotos de Aysén.
               </p>
