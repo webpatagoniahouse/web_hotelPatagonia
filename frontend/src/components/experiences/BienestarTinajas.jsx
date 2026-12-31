@@ -107,8 +107,8 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
     <div className="min-h-screen bg-[#F9F8F5] text-[#28211A] overflow-x-hidden">
       <Navbar lang={lang} setLang={setLang} darkText={true} navigate={navigate} />
 
-      <main className="pt-28 md:pt-36">
-        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pt-4 pb-2">
+      <main className="pt-20 md:pt-24">
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pt-2 pb-1">
           <p className="font-sans text-xs md:text-sm text-[#8C8377] font-medium tracking-wide flex items-center gap-1.5">
             <button
               onClick={goHome}
@@ -121,12 +121,12 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
           </p>
         </section>
 
-        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-6 md:py-8">
-          <div className="text-left mb-6">
-            <span className="font-sans text-xs uppercase tracking-widest text-[#8C8377] font-medium block mb-2">
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pt-3 pb-8 md:pt-4 md:pb-10">
+          <div className="text-left mb-4 md:mb-5">
+            <span className="font-sans text-xs uppercase tracking-widest text-[#8C8377] font-medium block mb-1.5">
               {t.eyebrow}
             </span>
-            <h1 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-4">
+            <h1 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-3">
               {t.title}
             </h1>
             <p className="font-sans text-[#28211A]/80 text-sm sm:text-base font-light max-w-3xl leading-relaxed">
@@ -134,7 +134,7 @@ export function BienestarTinajas({ lang = 'ES', setLang = () => {}, navigate }) 
             </p>
           </div>
 
-          <div className="w-full h-[320px] sm:h-[420px] lg:h-[500px] overflow-hidden bg-[#EFECE6] shadow-sm">
+          <div className="w-full h-[320px] sm:h-[400px] lg:h-[460px] overflow-hidden bg-[#EFECE6] shadow-sm">
             <img
               src="/images/tinajaExp.jpg"
               onError={(e) => {
