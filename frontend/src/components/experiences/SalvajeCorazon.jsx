@@ -3,6 +3,150 @@ import { Navbar } from '../layout/Navbar';
 import { Footer } from '../layout/Footer';
 import { experiencesTranslations } from '../../i18n/experiencesTranslations';
 
+const TOURS_DATA = [
+  {
+    id: 'queulat',
+    title: 'Parque Nacional Queulat',
+    subtitle: 'Excursión privada de día completo',
+    shortDesc: 'Excursión privada de día completo. Duración de 11 a 13 Hrs.',
+    imgModal: '/images/salvajeCorazon/tour2.jpg',
+    description: [
+      'Descubre uno de los paisajes más impresionantes de la Patagonia chilena en una excursión de día completo al Parque Nacional Queulat.',
+      'La experiencia comienza en Patagonia House, desde donde nos dirigiremos hacia el norte por la emblemática Carretera Austral, atravesando paisajes de montañas, ríos, cascadas y exuberantes bosques nativos que caracterizan a la Región de Aysén.',
+      'Una vez en el parque, nos adentraremos en el bosque siempreverde patagónico a través de sus senderos, hasta contemplar el majestuoso Ventisquero Colgante, una impresionante formación glaciar suspendida entre montañas, cuyas cascadas de deshielo descienden hacia la Laguna Témpanos.',
+      'Durante la jornada disfrutaremos de momentos de contemplación, fotografía y conexión con la naturaleza, además de un box lunch en un entorno privilegiado. Finalizaremos la experiencia regresando a Patagonia House durante la tarde.',
+    ],
+    specs: [
+      { icon: '/images/salvajeCorazon/dificultad.svg', label: 'Dificultad:', value: 'Baja a Media.' },
+      { icon: '/images/salvajeCorazon/duracion.svg', label: 'Duración:', value: 'Full Day – 11 a 13 Hrs.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-traslado.svg', label: 'Tiempo de traslado ida y vuelta:', value: '7 a 8 Hrs.' },
+      { icon: '/images/salvajeCorazon/tipo-de-sendero.svg', label: 'Tipo de sendero:', value: 'Ida y vuelta.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-caminata.svg', label: 'Tiempo de caminata:', value: '3 Hrs. aproximadamente.' },
+      { icon: '/images/salvajeCorazon/distancia.svg', label: 'Distancia:', value: '6 Km / 3,7 Mi.' },
+      { icon: '/images/salvajeCorazon/desnivel.svg', label: 'Desnivel:', value: '444 m / 1.457 Ft.' },
+      { icon: '/images/salvajeCorazon/altitud-mxima-estimada.svg', label: 'Altitud máxima estimada:', value: '375 m / 1.230 Ft.' },
+      { icon: '/images/salvajeCorazon/lugar-de-almuerzo.svg', label: 'Lugar de almuerzo:', value: 'Área abierta.' },
+    ],
+    recommendations: null,
+  },
+  {
+    id: 'capillas-marmol',
+    title: 'Capillas de Mármol',
+    subtitle: 'Excursión privada de día completo',
+    shortDesc: 'Excursión privada de día completo. Un encuentro con la naturaleza. Duración de 11 a 13 Hrs.',
+    imgModal: '/images/salvajeCorazon/tour3.jpg',
+    description: [
+      'Descubre uno de los tesoros naturales más fascinantes de la Patagonia chilena, donde las aguas turquesas del Lago General Carrera se funden con impresionantes formaciones de mármol esculpidas por la naturaleza durante miles de años.',
+      'Desde Patagonia House, emprenderemos un viaje hacia el sur por la emblemática Carretera Austral, recorriendo paisajes de montañas imponentes, bosques nativos, lagos cristalinos y extensos valles, pasando por el majestuoso entorno de Cerro Castillo hasta llegar a Puerto Río Tranquilo.',
+      'Allí, una navegación por el Lago General Carrera nos permitirá descubrir la belleza de las Capillas, Cavernas y Catedral de Mármol, admirando sus singulares formas, tonalidades y reflejos sobre el agua.',
+      'Una experiencia que invita a contemplar, explorar y conectar con la esencia de la Patagonia, disfrutando de paisajes extraordinarios y momentos inolvidables en uno de los escenarios naturales más cautivadores del sur de Chile.',
+    ],
+    specs: [
+      { icon: '/images/salvajeCorazon/dificultad.svg', label: 'Dificultad:', value: 'Baja.' },
+      { icon: '/images/salvajeCorazon/duracion.svg', label: 'Duración:', value: 'Full Day – 11 a 13 Hrs.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-traslado.svg', label: 'Tiempo de traslado ida y vuelta:', value: '8 a 10 Hrs.' },
+      { icon: '/images/salvajeCorazon/tipo-de-sendero.svg', label: 'Tipo de recorrido:', value: 'Terrestre y lacustre.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-caminata.svg', label: 'Tiempo de caminata:', value: 'Mínimo.' },
+      { icon: '/images/salvajeCorazon/tiempo-navegacion.svg', label: 'Tiempo de navegación:', value: '1,5 hrs.' },
+      { icon: '/images/salvajeCorazon/distancia.svg', label: 'Distancia de traslado terrestre:', value: '440 km / 273,4 Mi.' },
+      { icon: '/images/salvajeCorazon/desnivel.svg', label: 'Desnivel:', value: 'No aplica.' },
+      { icon: '/images/salvajeCorazon/lugar-de-almuerzo.svg', label: 'Lugar de almuerzo:', value: 'Área abierta.' },
+    ],
+    recommendations: null,
+  },
+  {
+    id: 'cerro-cinchao',
+    title: 'Cerro Cinchao',
+    subtitle: 'Reserva Coyhaique',
+    shortDesc: 'Reserva Coyhaique. Duración de 6 a 7 Hrs.',
+    imgModal: '/images/salvajeCorazon/tour4.jpg',
+    description: [
+      'Adéntrate en los bosques de la Reserva Nacional Coyhaique y asciende al Cerro Cinchao, descubriendo impresionantes vistas panorámicas de montañas, valles y lagunas. Una aventura que combina el desafío del trekking con la belleza de la naturaleza patagónica, a pocos kilómetros de Patagonia House.',
+    ],
+    specs: [
+      { icon: '/images/salvajeCorazon/dificultad.svg', label: 'Dificultad:', value: 'Media.' },
+      { icon: '/images/salvajeCorazon/duracion.svg', label: 'Duración:', value: 'Full Day – 6 a 7 Hrs.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-traslado.svg', label: 'Tiempo de traslado ida y vuelta:', value: '40 a 60 Min.' },
+      { icon: '/images/salvajeCorazon/tipo-de-sendero.svg', label: 'Tipo de sendero:', value: 'Ida y vuelta.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-caminata.svg', label: 'Tiempo de caminata:', value: '5 a 6 Hrs.' },
+      { icon: '/images/salvajeCorazon/distancia.svg', label: 'Distancia:', value: '13,2 Km / 8,2 Mi.' },
+      { icon: '/images/salvajeCorazon/desnivel.svg', label: 'Desnivel:', value: '850 m / 2.789 Ft.' },
+      { icon: '/images/salvajeCorazon/altitud-mxima-estimada.svg', label: 'Altitud máxima estimada:', value: '1.361 m / 4.465 Ft.' },
+      { icon: '/images/salvajeCorazon/lugar-de-almuerzo.svg', label: 'Lugar de almuerzo:', value: 'Área abierta.' },
+    ],
+    recommendations: null,
+  },
+  {
+    id: 'cuatro-lagunas',
+    title: 'Cuatro lagunas',
+    subtitle: null,
+    shortDesc: 'Duración de 4 a 7 Hrs.',
+    imgModal: '/images/salvajeCorazon/tour4.jpg',
+    description: [
+      'Sumérgete en los bosques de la Reserva Nacional Coyhaique y descubre tres hermosas lagunas rodeadas de vegetación y paisajes de montaña. Una experiencia perfecta para explorar, desconectar y disfrutar de la tranquilidad de la naturaleza patagónica, a pocos kilómetros de Patagonia House.',
+    ],
+    specs: [
+      { icon: '/images/salvajeCorazon/dificultad.svg', label: 'Dificultad:', value: 'Media.' },
+      { icon: '/images/salvajeCorazon/duracion.svg', label: 'Duración:', value: '4 a 7 Hrs.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-traslado.svg', label: 'Tiempo de traslado ida y vuelta:', value: '40 a 60 Min.' },
+      { icon: '/images/salvajeCorazon/tipo-de-sendero.svg', label: 'Tipo de sendero:', value: 'Circuito circular.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-caminata.svg', label: 'Tiempo de caminata:', value: '3 a 6 Hrs.' },
+      { icon: '/images/salvajeCorazon/distancia.svg', label: 'Distancia:', value: '11,5 Km / 7,1 Mi.' },
+      { icon: '/images/salvajeCorazon/desnivel.svg', label: 'Desnivel:', value: '466 m / 1.529 Ft.' },
+      { icon: '/images/salvajeCorazon/altitud-mxima-estimada.svg', label: 'Altitud máxima estimada:', value: '777 m / 2.549 Ft.' },
+      { icon: '/images/salvajeCorazon/lugar-de-almuerzo.svg', label: 'Lugar de almuerzo:', value: 'Área abierta.' },
+    ],
+    recommendations: null,
+  },
+  {
+    id: 'laguna-duff',
+    title: 'Laguna Duff',
+    subtitle: null,
+    shortDesc: 'Duración de 12 a 14 Hrs.',
+    imgModal: '/images/salvajeCorazon/tour3.jpg',
+    description: [
+      'Laguna Duff es una experiencia imperdible para los entusiastas del senderismo en buena condición física. La aventura comienza en Patagonia House, desde donde nos dirigimos hacia el sector Estero Parada, en el Parque Nacional Cerro Castillo.',
+      'El recorrido nos adentra en bosques nativos de lenga y valles de origen glaciar, atravesando arroyos y paisajes de montaña hasta alcanzar la espectacular Laguna Duff, rodeada de imponentes paredes rocosas, glaciares y cumbres patagónicas. Una travesía desafiante que recompensa cada paso con la belleza de uno de los rincones menos explorados del parque.',
+    ],
+    specs: [
+      { icon: '/images/salvajeCorazon/dificultad.svg', label: 'Dificultad:', value: 'Media Alta.' },
+      { icon: '/images/salvajeCorazon/duracion.svg', label: 'Duración:', value: 'Full Day – 12 a 14 Hrs.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-traslado.svg', label: 'Tiempo de traslado ida y vuelta:', value: '3 Hrs.' },
+      { icon: '/images/salvajeCorazon/tipo-de-sendero.svg', label: 'Tipo de sendero:', value: 'Ida y vuelta.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-caminata.svg', label: 'Tiempo de caminata:', value: '9 a 10 Hrs.' },
+      { icon: '/images/salvajeCorazon/distancia.svg', label: 'Distancia:', value: '22 Km / 13,7 Mi.' },
+      { icon: '/images/salvajeCorazon/desnivel.svg', label: 'Desnivel:', value: '1.150 m / 3.773 Ft.' },
+      { icon: '/images/salvajeCorazon/altitud-mxima-estimada.svg', label: 'Altitud máxima estimada:', value: '1.433 m / 4.701 Ft.' },
+      { icon: '/images/salvajeCorazon/lugar-de-almuerzo.svg', label: 'Lugar de almuerzo:', value: 'Área abierta.' },
+    ],
+    recommendations:
+      'contar con buena condición física, llevar calzado de trekking, bastones de caminata, ropa de abrigo, vestimenta impermeable, agua y protección solar. Experiencia sujeta a las condiciones meteorológicas y al estado del sendero.',
+  },
+  {
+    id: 'laguna-cerro-castillo',
+    title: 'Laguna Cerro Castillo',
+    subtitle: 'Alcanzar la laguna: una aventura entre cumbres y glaciares',
+    shortDesc: 'Alcanzar la laguna: una aventura entre cumbres y glaciares. Duración de 10 a 12 Hrs.',
+    imgModal: '/images/salvajeCorazon/tour3.jpg',
+    description: [
+      'Ubicada en el corazón del Parque Nacional Cerro Castillo, esta impresionante laguna de aguas turquesas es el destino de una caminata desafiante y progresiva. El sendero atraviesa bosques nativos, arroyos cristalinos y laderas montañosas, ofreciendo extraordinarias vistas del valle del río Ibáñez y la cordillera patagónica. El ascenso culmina frente a las majestuosas cumbres y glaciares del Cerro Castillo, en uno de los escenarios naturales más espectaculares de la Región de Aysén.',
+    ],
+    specs: [
+      { icon: '/images/salvajeCorazon/dificultad.svg', label: 'Dificultad:', value: 'Media Alta.' },
+      { icon: '/images/salvajeCorazon/duracion.svg', label: 'Duración:', value: 'Full Day – 10 a 12 Hrs.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-traslado.svg', label: 'Tiempo de traslado ida y vuelta:', value: '3 Hrs.' },
+      { icon: '/images/salvajeCorazon/tipo-de-sendero.svg', label: 'Tipo de sendero:', value: 'Ida y vuelta.' },
+      { icon: '/images/salvajeCorazon/tiempo-de-caminata.svg', label: 'Tiempo de caminata:', value: '7 Hrs.' },
+      { icon: '/images/salvajeCorazon/distancia.svg', label: 'Distancia:', value: '13 Km / 8,1 Mi.' },
+      { icon: '/images/salvajeCorazon/desnivel.svg', label: 'Desnivel:', value: '1.122 m / 3.681 Ft.' },
+      { icon: '/images/salvajeCorazon/altitud-mxima-estimada.svg', label: 'Altitud máxima estimada:', value: '1.429 m / 4.688 Ft.' },
+      { icon: '/images/salvajeCorazon/lugar-de-almuerzo.svg', label: 'Lugar de almuerzo:', value: 'Área abierta.' },
+    ],
+    recommendations:
+      'contar con buena condición física, llevar calzado de trekking, bastones de caminata, ropa de abrigo, vestimenta impermeable, agua y protección solar. Experiencia sujeta a las condiciones meteorológicas y al estado del sendero.',
+  },
+];
+
 export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
   const t =
     experiencesTranslations[lang]?.salvaje ||
@@ -10,7 +154,7 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
 
   const [selectedTourId, setSelectedTourId] = useState(null);
   const selectedTour =
-    t.toursData.find((tour) => tour.id === selectedTourId) || null;
+    TOURS_DATA.find((tour) => tour.id === selectedTourId) || null;
 
   const [activeTab, setActiveTab] = useState(0);
 
@@ -130,10 +274,11 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
 
             <div className="max-w-2xl text-left drop-shadow-lg">
               <h1 className="font-serif text-white text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-4">
-                {t.heroTitle}
+                Salvaje Corazón: El pulso indómito de la Patagonia
               </h1>
               <p className="font-sans text-white text-sm sm:text-base lg:text-lg leading-relaxed font-light mb-6">
-                {t.heroSubtitle}
+                Travesías privadas y expediciones de autor a tu propio ritmo por los
+                rincones más remotos de Aysén.
               </p>
             </div>
           </div>
@@ -159,7 +304,7 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
 
         <section className="relative w-full py-16 md:py-24 overflow-hidden bg-[#2C3E35]">
           <img
-            src="/images/salvajeCorazon/tour1.png"
+            src="/images/salvajeCorazon/fondo_tours.jpg"
             onError={handleImgError}
             alt={t.toursBgAlt}
             className="absolute inset-0 w-full h-full object-cover z-0"
@@ -171,7 +316,7 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
             </h2>
 
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-              {t.toursData.map((tour) => (
+              {TOURS_DATA.map((tour) => (
                 <div
                   key={tour.id}
                   onClick={() => setSelectedTourId(tour.id)}
@@ -186,7 +331,7 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
                     </p>
                   </div>
                   <div className="pt-4 flex items-center gap-1 text-xs uppercase tracking-widest text-[#AD9E7A] font-semibold opacity-90 group-hover:opacity-100 transition-opacity">
-                    <span>{t.exploreCta}</span>
+                    <span>Explorar</span>
                     <span>→</span>
                   </div>
                 </div>
@@ -202,11 +347,11 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl bg-[#F9F8F5] shadow-2xl rounded-sm overflow-hidden my-auto"
+              className="relative w-full max-w-3xl max-h-[90vh] overflow-y-auto bg-[#F4F1EA] shadow-2xl rounded-sm my-auto"
             >
               <button
                 onClick={() => setSelectedTourId(null)}
-                className="absolute top-4 right-4 z-20 bg-black/60 hover:bg-black/90 text-white rounded-full p-2 transition-colors cursor-pointer"
+                className="sticky top-4 float-right mr-4 z-20 bg-black/60 hover:bg-black/90 text-white rounded-full p-2 transition-colors cursor-pointer"
                 aria-label={t.closeModalAria}
               >
                 <svg className="w-5 h-5 stroke-current" fill="none" viewBox="0 0 24 24" strokeWidth="2">
@@ -214,7 +359,7 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
                 </svg>
               </button>
 
-              <div className="w-full h-[260px] sm:h-[340px] bg-[#EFECE6] relative">
+              <div className="w-full h-[240px] sm:h-[320px] bg-[#EFECE6] relative -mt-9">
                 <img
                   src={selectedTour.imgModal}
                   onError={handleImgError}
@@ -223,49 +368,58 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
                 />
               </div>
 
-              <div className="p-6 sm:p-8 md:p-10 text-[#28211A] space-y-4">
-                <h3 className="font-sans text-2xl sm:text-3xl text-[#2C3E35] font-normal leading-snug">
-                  {selectedTour.title}
-                </h3>
-
-                <p className="font-sans text-sm sm:text-base font-light text-[#28211A]/85 leading-relaxed">
-                  {selectedTour.shortDesc}
-                </p>
-
-                {selectedTour.duration && (
-                  <p className="font-sans text-xs sm:text-sm font-semibold text-[#8C8377]">
-                    {t.durationLabel}{' '}
-                    <span className="font-normal text-[#28211A]">{selectedTour.duration}</span>
-                  </p>
-                )}
-
-                {selectedTour.format && (
-                  <p className="font-sans text-xs sm:text-sm font-semibold text-[#8C8377]">
-                    {t.formatLabel}{' '}
-                    <span className="font-normal text-[#28211A]">{selectedTour.format}</span>
-                  </p>
-                )}
-
-                <div className="pt-2">
-                  <p className="font-sans text-xs sm:text-sm font-semibold text-[#8C8377] mb-1">
-                    {t.experienceLabel}
-                  </p>
-                  <p className="font-sans text-xs sm:text-sm font-light text-[#28211A]/85 leading-relaxed">
-                    {selectedTour.experience}
-                  </p>
+              <div className="p-6 sm:p-8 md:p-10 text-[#28211A] space-y-5">
+                <div>
+                  <h3 className="font-sans text-2xl sm:text-3xl text-[#2C3E35] font-normal leading-snug">
+                    {selectedTour.title}
+                  </h3>
+                  {selectedTour.subtitle && (
+                    <p className="font-sans text-base sm:text-lg text-[#2C3E35]/85 font-normal mt-1">
+                      {selectedTour.subtitle}
+                    </p>
+                  )}
                 </div>
 
-                {selectedTour.phases && selectedTour.phases.length > 0 && (
-                  <div className="pt-2">
-                    <p className="font-sans text-xs sm:text-sm font-semibold text-[#8C8377] mb-2">
-                      {t.phasesLabel}
+                <div className="space-y-3">
+                  {selectedTour.description.map((paragraph, idx) => (
+                    <p
+                      key={idx}
+                      className="font-sans text-xs sm:text-sm font-light text-[#28211A]/85 leading-relaxed"
+                    >
+                      {paragraph}
                     </p>
-                    <ul className="space-y-1.5 font-sans text-xs sm:text-sm font-light text-[#28211A]/85">
-                      {selectedTour.phases.map((phase, idx) => (
-                        <li key={idx}>{phase}</li>
-                      ))}
-                    </ul>
-                  </div>
+                  ))}
+                </div>
+
+                <div className="pt-3">
+                  <h4 className="font-sans text-xs sm:text-sm font-semibold text-[#28211A] mb-4">
+                    Información técnica
+                  </h4>
+                  <ul className="space-y-3">
+                    {selectedTour.specs.map((spec, idx) => (
+                      <li
+                        key={idx}
+                        className="flex items-center gap-3 font-sans text-xs sm:text-sm text-[#28211A]/85"
+                      >
+                        <img
+                          src={spec.icon}
+                          alt=""
+                          className="w-7 h-7 object-contain shrink-0"
+                        />
+                        <span>
+                          <strong className="font-semibold text-[#28211A]">{spec.label}</strong>{' '}
+                          <span className="font-light">{spec.value}</span>
+                        </span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+
+                {selectedTour.recommendations && (
+                  <p className="font-sans text-xs text-[#28211A]/80 leading-relaxed pt-2">
+                    <strong className="font-semibold text-[#28211A]">Recomendaciones:</strong>{' '}
+                    <span className="font-light">{selectedTour.recommendations}</span>
+                  </p>
                 )}
 
                 <div className="pt-4 border-t border-[#2C3E35]/10 flex justify-end">
