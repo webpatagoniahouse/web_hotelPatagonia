@@ -570,11 +570,16 @@ export function SalvajeCorazon({ lang = 'ES', setLang = () => {}, navigate }) {
         <section id="disena-expedicion" className="py-16 md:py-24 bg-[#F9F8F5]">
           <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-              <div className="lg:col-span-6 flex flex-col justify-center items-center text-center">
-                <h2 className="font-sans text-[#28211A] text-2xl sm:text-3xl lg:text-[34px] font-normal leading-tight mb-4">
-                  Diseña tu expedición con nosotros
+              <div className="lg:col-span-6 flex flex-col justify-center">
+                <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-[#8C8377] font-medium block mb-3">
+                  TU PRÓXIMA GRAN HISTORIA EMPIEZA AQUÍ
+                </span>
+                <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-4">
+                  Diseña tu expedición
+                  <br />
+                  con nosotros
                 </h2>
-                <p className="font-sans text-[#28211A]/80 text-sm sm:text-base leading-relaxed font-light max-w-md">
+                <p className="font-sans text-[#28211A]/80 text-sm sm:text-base leading-relaxed max-w-md font-light">
                   No creemos en los paquetes cerrados. Cuéntanos qué paisajes deseas
                   descubrir, tu nivel de experiencia y de cuántos días dispones, y
                   nuestros expertos en territorio diseñarán una ruta exclusiva para tu
