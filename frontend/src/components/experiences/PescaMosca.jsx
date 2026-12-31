@@ -95,7 +95,10 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
     }
   };
 
-  const scrollToForm = () => {
+  const scrollToForm = (programaValue = '') => {
+    if (programaValue) {
+      setFormData((prev) => ({ ...prev, programa: programaValue }));
+    }
     const formSection = document.getElementById('reserva-pesca');
     if (formSection) {
       formSection.scrollIntoView({ behavior: 'smooth' });
@@ -141,6 +144,28 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
       title: 'Lagos y Lagunas',
       subtitle: '(Stillwater)',
       text: 'Pesca en aguas calmas y profundas en busca de grandes truchas residentes.',
+    },
+  ];
+
+  const fishingPrograms = [
+    {
+      title: 'Mini Adventure',
+      duration: '2 días / 3 noches',
+      description: 'Escapada intensa para conocer las cuencas clave de Coyhaique.',
+      value: 'mini-adventure',
+    },
+    {
+      title: 'Extended Explorer',
+      duration: '4 días / 5 noches',
+      description: 'Mayor diversidad de escenarios entre flotadas, vadeo y lagos.',
+      value: 'extended-explorer',
+    },
+    {
+      title: 'Recommended Program',
+      duration: '6 días / 7 noches',
+      description:
+        'Nuestra experiencia insignia: más ríos explorados, mejor adaptación al clima y una conexión profunda con la Patagonia.',
+      value: 'recommended-program',
     },
   ];
 
@@ -226,7 +251,7 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
               </p>
               <div>
                 <button
-                  onClick={scrollToForm}
+                  onClick={() => scrollToForm()}
                   className="bg-[#2C3E35] text-white font-sans text-xs sm:text-sm tracking-wide px-7 py-3.5 hover:bg-[#1f2d26] transition-colors cursor-pointer"
                 >
                   Diseñar expedición de pesca
@@ -313,85 +338,127 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
           </div>
         </section>
 
-        <section className="relative w-full py-20 px-6 md:px-12 lg:px-20 overflow-hidden">
-          <img
-            src="/images/pescaMosca/bannerPesca.png"
-            onError={handleImgError}
-            alt={t.bannerAlt}
-            className="absolute inset-0 w-full h-full object-cover z-0"
-          />
+        {/* Sección Refugio */}
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pb-16 md:pb-24">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+            <div className="lg:col-span-4 flex flex-col justify-center">
+              <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-[#8C8377] font-medium block mb-3">
+                TU REFUGIO EN COYHAIQUE
+              </span>
+              <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl font-normal leading-tight mb-5">
+                Más que alojamiento, parte de la experiencia
+              </h2>
+              <p className="font-sans text-[#28211A]/80 text-xs sm:text-sm leading-relaxed font-light">
+                Ubicado al pie del Cerro Mackay —a solo 3 minutos del centro de
+                Coyhaique y 45 minutos del Aeropuerto de Balmaceda—, Patagonia House
+                es el punto de encuentro ideal tras una intensa jornada en el río. Con
+                capacidad exclusiva para hasta 12 huéspedes, el lodge combina descanso
+                silencioso, cocina de origen con ingredientes locales, vinos chilenos
+                y cenas gourmet.
+              </p>
+            </div>
 
-          <div className="absolute inset-0 bg-black/45 z-10" />
-
-          <div className="relative z-20 max-w-[1440px] mx-auto text-center flex flex-col items-center">
-            <h2 className="font-serif text-white text-3xl sm:text-4xl lg:text-5xl font-normal mb-4">
-              {t.bannerTitle}
-            </h2>
-            <p className="font-sans text-white/90 text-sm sm:text-base max-w-3xl leading-relaxed font-light mb-8">
-              {t.bannerText}
-            </p>
-            <button
-              onClick={scrollToForm}
-              className="border border-white/60 text-white font-sans text-xs uppercase tracking-widest px-8 py-3.5 hover:bg-white hover:text-[#2C3E35] transition-all cursor-pointer"
-            >
-              {t.bannerCta}
-            </button>
-          </div>
-        </section>
-
-        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 py-16 md:py-24">
-          <div className="text-left mb-10">
-            <span className="font-sans text-xs uppercase tracking-[0.2em] text-[#8C8377] font-medium block mb-2">
-              {t.programsEyebrow}
-            </span>
-            <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal mb-4">
-              {t.programsTitle}
-            </h2>
-            <p className="font-sans text-[#28211A]/80 text-sm sm:text-base font-light max-w-4xl leading-relaxed">
-              {t.programsText}
-            </p>
-          </div>
-
-          <div className="relative w-full min-h-[600px] lg:min-h-[680px] rounded-sm overflow-hidden shadow-xl border border-black/10 bg-[#2C3E35]">
-            <img
-              src="/images/pescaMosca/programa.png"
-              onError={handleImgError}
-              alt={t.programsImgAlt}
-              className="absolute inset-0 w-full h-full object-cover z-0"
-            />
-
-            <div className="absolute inset-0 bg-black/20 z-0 pointer-events-none" />
-
-            <div className="relative z-10 w-full lg:w-1/3 min-h-[600px] lg:min-h-[680px] bg-[#121c17]/65 backdrop-blur-md p-8 sm:p-10 lg:p-12 text-white border-r border-white/15 flex flex-col justify-center">
-              <div className="space-y-6 text-sm font-light text-white/90">
-                {t.itinerary.map((step, idx) => (
-                  <div key={idx}>
-                    <h3 className="font-['Montserrat'] font-medium text-white text-xl sm:text-2xl mb-1.5 tracking-tight">
-                      {step.title}
-                    </h3>
-                    <p className="font-sans text-xs sm:text-sm leading-relaxed text-white/80">
-                      {step.text}
-                    </p>
-                  </div>
-                ))}
-              </div>
+            <div className="lg:col-span-8 w-full h-[340px] sm:h-[440px] lg:h-[520px] overflow-hidden bg-[#EFECE6]">
+              <img
+                src="/images/pescaMosca/refugio.jpg"
+                onError={handleImgError}
+                alt="Refugio Patagonia House en Coyhaique"
+                className="w-full h-full object-cover"
+              />
             </div>
           </div>
         </section>
 
-        <section className="bg-[#F4F1EA] py-12 md:py-16 border-y border-[#2C3E35]/10">
-          <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-8 text-center sm:text-left">
-              {t.inclusions.map((item, idx) => (
-                <div key={idx}>
-                  <h4 className="font-sans text-[#2C3E35] text-lg font-normal mb-2">
-                    {item.title}
-                  </h4>
-                  <p className="font-sans text-[#28211A]/75 text-xs leading-relaxed font-light">
-                    {item.text}
-                  </p>
+        {/* Sección Programas de pesca */}
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pb-16 md:pb-24">
+          <div className="relative w-full min-h-[620px] lg:min-h-[700px] overflow-hidden bg-[#2C3E35]">
+            <img
+              src="/images/pescaMosca/programa.png"
+              onError={handleImgError}
+              alt="Programas de pesca con mosca en la Patagonia"
+              className="absolute inset-0 w-full h-full object-cover z-0"
+            />
+
+            <div className="absolute inset-0 bg-black/15 z-0 pointer-events-none" />
+
+            <div className="relative z-10 w-full md:w-[400px] lg:w-[36%] min-h-[620px] lg:min-h-[700px] bg-[#1a221d]/65 backdrop-blur-md px-9 py-10 text-white border-r border-white/15 flex flex-col justify-between">
+              <div>
+                <h2 className="font-sans text-white text-3xl sm:text-4xl font-light leading-tight mb-9">
+                  Programas de pesca
+                </h2>
+
+                <div className="space-y-8">
+                  {fishingPrograms.map((program) => (
+                    <div key={program.value}>
+                      <h3 className="font-sans font-normal text-white text-xl sm:text-2xl leading-snug mb-1">
+                        {program.title}
+                      </h3>
+                      <p className="font-sans text-white/80 text-xs font-light mb-2">
+                        {program.duration}
+                      </p>
+                      <p className="font-sans text-white/90 text-xs leading-relaxed font-light mb-3.5 max-w-xs">
+                        {program.description}
+                      </p>
+                      <button
+                        type="button"
+                        onClick={() => scrollToForm(program.value)}
+                        className="border border-white/60 text-white font-sans text-[11px] tracking-wide px-4 py-1.5 hover:bg-white hover:text-[#2C3E35] transition-colors cursor-pointer"
+                      >
+                        Consultar disponibilidad
+                      </button>
+                    </div>
+                  ))}
                 </div>
-              ))}
+              </div>
+
+              <p className="font-sans italic text-white/80 text-[11px] leading-relaxed font-light mt-10 max-w-xs">
+                Tarifas a consultar según fechas y tamaño del grupo. También ofrecemos
+                modalidades de solo pesca guiada (sin alojamiento).
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Sección Qué incluye y políticas */}
+        <section className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20 pb-16 md:pb-20">
+          <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl font-normal mb-6">
+            Qué incluye y políticas
+          </h2>
+
+          <div className="border border-[#C88E4B]/45 bg-[#F9F8F5] px-7 sm:px-10 py-8 sm:py-10 font-sans text-[#28211A]/85 text-xs sm:text-sm leading-relaxed space-y-6">
+            <div>
+              <h3 className="font-semibold text-[#28211A] mb-2">
+                Incluido en los programas:
+              </h3>
+              <ul className="space-y-1.5 font-light">
+                <li>· Guías locales profesionales (máximo 2 pescadores por guía).</li>
+                <li>· Alojamiento en Patagonia House</li>
+                <li>· Desayuno, almuerzo en ruta y cenas gourmet.</li>
+                <li>· Transporte privado 4x4, embarcaciones y accesos a ríos.</li>
+                <li>· Licencia de pesca y equipo de seguridad/primeros auxilios.</li>
+              </ul>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-[#28211A] mb-2">No incluido:</h3>
+              <p className="font-light">
+                · Pasajes aéreos · Seguro de viaje · Servicio de lavandería · Propinas · Equipo de pesca personal.
+              </p>
+            </div>
+
+            <div>
+              <h3 className="font-semibold text-[#28211A] mb-2">
+                Políticas de reserva y cancelación:
+              </h3>
+              <ul className="space-y-1.5 font-light">
+                <li>
+                  · La reserva se confirma mediante un depósito; el saldo final se abona{' '}
+                  <strong className="font-semibold text-[#28211A]">30 días antes</strong> del inicio del viaje.
+                </li>
+                <li>
+                  · Tu programa se confirma con un depósito previo; las condiciones de saldo y cancelación se detallan en tu propuesta personalizada.
+                </li>
+              </ul>
             </div>
           </div>
         </section>
@@ -400,11 +467,16 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
           <div className="max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-start">
               <div className="flex flex-col justify-center pt-4">
+                <span className="font-sans text-[11px] uppercase tracking-[0.2em] text-[#8C8377] font-medium block mb-3">
+                  TU PRÓXIMA GRAN HISTORIA EMPIEZA AQUÍ
+                </span>
                 <h2 className="font-serif text-[#2C3E35] text-3xl sm:text-4xl lg:text-5xl font-normal leading-tight mb-4">
-                  {t.formTitle}
+                  Diseña tu expedición de pesca
                 </h2>
                 <p className="font-sans text-[#28211A]/80 text-sm sm:text-base leading-relaxed max-w-md font-light">
-                  {t.formText}
+                  Cuéntanos tus fechas tentativas y qué estilo de pesca buscas.
+                  Coordinaremos tu programa junto al equipo de Fat Trout Outfitters
+                  (Guillermo Cifuentes &amp; Paola Yáñez).
                 </p>
               </div>
 
@@ -477,8 +549,9 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
                         className="w-full bg-white border border-[#2C3E35]/15 px-3 py-2 font-sans text-sm text-[#28211A] focus:outline-none focus:border-[#2C3E35]"
                       >
                         <option value="">{t.programPlaceholder}</option>
-                        <option value="8dias">{t.program8}</option>
-                        <option value="12dias">{t.program12}</option>
+                        <option value="mini-adventure">Mini Adventure (2 días / 3 noches)</option>
+                        <option value="extended-explorer">Extended Explorer (4 días / 5 noches)</option>
+                        <option value="recommended-program">Recommended Program (6 días / 7 noches)</option>
                         <option value="personalizado">{t.programCustom}</option>
                       </select>
                     </div>
