@@ -168,7 +168,7 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
       <Navbar lang={lang} setLang={setLang} darkText={false} navigate={navigate} />
 
       <main>
-        <section className="relative w-full min-h-[85vh] flex flex-col justify-end pt-32 pb-16 bg-[#2C3E35] overflow-hidden">
+        <section className="relative w-full min-h-[85vh] flex flex-col justify-end pt-32 pb-10 md:pb-12 bg-[#2C3E35] overflow-hidden">
           <img
             src="/images/pescaMosca/fondo_tours.png"
             onError={handleImgError}
@@ -191,7 +191,7 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
           <div className="absolute inset-0 bg-black/40 z-10 pointer-events-none" />
 
           <div className="relative z-20 w-full max-w-[1440px] mx-auto px-6 md:px-12 lg:px-20">
-            <p className="font-sans text-xs md:text-sm text-white/80 font-medium tracking-wide flex items-center gap-1.5 mb-6">
+            <p className="font-sans text-xs md:text-sm text-white/80 font-medium tracking-wide flex items-center gap-1.5 mb-4">
               <button
                 onClick={goHome}
                 className="hover:text-white hover:underline cursor-pointer transition-colors"
@@ -204,13 +204,31 @@ export function PescaMosca({ lang = 'ES', setLang = () => {}, navigate }) {
               <span className="text-[#AD9E7A]">{t.breadcrumbCurrent}</span>
             </p>
 
-            <div className="max-w-2xl text-left">
-              <h1 className="font-serif text-white text-2xl sm:text-3xl lg:text-4xl font-normal leading-tight mb-4">
-                {t.heroTitle}
+            <div className="max-w-md lg:max-w-lg text-left">
+              <h1 className="font-serif text-white text-2xl sm:text-3xl lg:text-[34px] font-normal leading-tight mb-3">
+                {lang === 'ES' ? (
+                  <>
+                    Pesca con mosca de clase mundial,
+                    <br />
+                    en los ríos de Aysén
+                  </>
+                ) : (
+                  t.heroTitle
+                )}
               </h1>
 
-              <p className="font-sans text-white/90 text-sm sm:text-base lg:text-lg leading-relaxed font-light">
-                {t.heroSubtitle}
+              <p className="font-sans text-white/90 text-sm sm:text-base leading-relaxed font-light">
+                {lang === 'ES' ? (
+                  <>
+                    Una experiencia de pesca técnica a la medida, guiada por
+                    <br />
+                    expertos locales y complementada con la serenidad,
+                    <br />
+                    la gastronomía y el confort de nuestro refugio de montaña.
+                  </>
+                ) : (
+                  t.heroSubtitle
+                )}
               </p>
             </div>
           </div>
